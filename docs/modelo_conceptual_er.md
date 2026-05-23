@@ -7,101 +7,97 @@ Este modelo conceptual representa el dominio transaccional de Ecommify tomando c
 ## Diagrama ER conceptual
 
 ```mermaid
-erDiagram
-    COMPRADOR ||--o{ CLIENTE_ENVIO : "agrupa"
-    CLIENTE_ENVIO ||--o{ PEDIDO : "realiza"
-    PEDIDO ||--|{ ITEM_PEDIDO : "contiene"
-    PRODUCTO ||--o{ ITEM_PEDIDO : "es vendido en"
-    VENDEDOR ||--o{ ITEM_PEDIDO : "vende"
-    CATEGORIA ||--o{ PRODUCTO : "clasifica"
-    PEDIDO ||--o{ PAGO : "se paga con"
-    PEDIDO ||--o{ RESENA : "recibe"
-    UBICACION ||--o{ CLIENTE_ENVIO : "ubica"
-    UBICACION ||--o{ VENDEDOR : "ubica"
+flowchart LR
+    COMPRADOR[COMPRADOR]:::entidad
+    CLIENTE_ENVIO[CLIENTE_ENVIO]:::entidad
+    PEDIDO[PEDIDO]:::entidad
+    ITEM_PEDIDO[ITEM_PEDIDO]:::entidad
+    PRODUCTO[PRODUCTO]:::entidad
+    CATEGORIA[CATEGORIA]:::entidad
+    VENDEDOR[VENDEDOR]:::entidad
+    PAGO[PAGO]:::entidad
+    RESENA[RESENA]:::entidad
+    UBICACION[UBICACION]:::entidad
 
-    COMPRADOR {
-        string customer_unique_id PK
-    }
+    R_AGRUPA{agrupa}:::relacion
+    R_REALIZA{realiza}:::relacion
+    R_CONTIENE{contiene}:::relacion
+    R_CORRESPONDE{corresponde a}:::relacion
+    R_VENDE{vende}:::relacion
+    R_CLASIFICA{clasifica}:::relacion
+    R_SE_PAGA{se paga con}:::relacion
+    R_RECIBE{recibe}:::relacion
+    R_UBICA_CLIENTE{ubica}:::relacion
+    R_UBICA_VENDEDOR{ubica}:::relacion
 
-    CLIENTE_ENVIO {
-        string customer_id PK
-        string customer_unique_id FK
-        int customer_zip_code_prefix FK
-        string customer_city
-        string customer_state
-    }
+    COMPRADOR -- "1" --> R_AGRUPA
+    R_AGRUPA -- "N" --> CLIENTE_ENVIO
+    CLIENTE_ENVIO -- "1" --> R_REALIZA
+    R_REALIZA -- "N" --> PEDIDO
+    PEDIDO -- "1" --> R_CONTIENE
+    R_CONTIENE -- "N obligatorio" --> ITEM_PEDIDO
+    ITEM_PEDIDO -- "N" --> R_CORRESPONDE
+    R_CORRESPONDE -- "1" --> PRODUCTO
+    VENDEDOR -- "1" --> R_VENDE
+    R_VENDE -- "N" --> ITEM_PEDIDO
+    CATEGORIA -- "1" --> R_CLASIFICA
+    R_CLASIFICA -- "N opcional" --> PRODUCTO
+    PEDIDO -- "1" --> R_SE_PAGA
+    R_SE_PAGA -- "0..N" --> PAGO
+    PEDIDO -- "1" --> R_RECIBE
+    R_RECIBE -- "0..N" --> RESENA
+    UBICACION -- "1" --> R_UBICA_CLIENTE
+    R_UBICA_CLIENTE -- "N opcional" --> CLIENTE_ENVIO
+    UBICACION -- "1" --> R_UBICA_VENDEDOR
+    R_UBICA_VENDEDOR -- "N opcional" --> VENDEDOR
 
-    PEDIDO {
-        string order_id PK
-        string customer_id FK
-        string order_status
-        datetime order_purchase_timestamp
-        datetime order_approved_at
-        datetime order_delivered_carrier_date
-        datetime order_delivered_customer_date
-        datetime order_estimated_delivery_date
-    }
+    A_COMPRADOR_ID([customer_unique_id]):::clave
+    A_CLIENTE_ID([customer_id]):::clave
+    A_CLIENTE_DIR([ciudad, estado, prefijo postal]):::atributo
+    A_PEDIDO_ID([order_id]):::clave
+    A_PEDIDO_CICLO([estado y fechas del ciclo de vida]):::atributo
+    A_ITEM_ID([order_id + order_item_id]):::clave
+    A_ITEM_VALORES([precio, flete y limite de envio]):::atributo
+    A_PRODUCTO_ID([product_id]):::clave
+    A_PRODUCTO_DESC([categoria, dimensiones, peso y descripcion]):::atributo
+    A_CATEGORIA_ID([product_category_name]):::clave
+    A_CATEGORIA_TRAD([traduccion al ingles]):::atributo
+    A_VENDEDOR_ID([seller_id]):::clave
+    A_VENDEDOR_DIR([ciudad, estado, prefijo postal]):::atributo
+    A_PAGO_ID([order_id + payment_sequential]):::clave
+    A_PAGO_DATOS([metodo, cuotas y valor]):::atributo
+    A_RESENA_ID([review_id]):::clave
+    A_RESENA_DATOS([puntaje, comentario y fechas]):::atributo
+    A_UBICACION_ID([geolocation_zip_code_prefix]):::clave
+    A_UBICACION_DATOS([ciudad, estado y coordenadas]):::atributo
 
-    ITEM_PEDIDO {
-        string order_id PK, FK
-        int order_item_id PK
-        string product_id FK
-        string seller_id FK
-        datetime shipping_limit_date
-        decimal price
-        decimal freight_value
-    }
+    A_COMPRADOR_ID --- COMPRADOR
+    A_CLIENTE_ID --- CLIENTE_ENVIO
+    A_CLIENTE_DIR --- CLIENTE_ENVIO
+    A_PEDIDO_ID --- PEDIDO
+    A_PEDIDO_CICLO --- PEDIDO
+    A_ITEM_ID --- ITEM_PEDIDO
+    A_ITEM_VALORES --- ITEM_PEDIDO
+    A_PRODUCTO_ID --- PRODUCTO
+    A_PRODUCTO_DESC --- PRODUCTO
+    A_CATEGORIA_ID --- CATEGORIA
+    A_CATEGORIA_TRAD --- CATEGORIA
+    A_VENDEDOR_ID --- VENDEDOR
+    A_VENDEDOR_DIR --- VENDEDOR
+    A_PAGO_ID --- PAGO
+    A_PAGO_DATOS --- PAGO
+    A_RESENA_ID --- RESENA
+    A_RESENA_DATOS --- RESENA
+    A_UBICACION_ID --- UBICACION
+    A_UBICACION_DATOS --- UBICACION
 
-    PRODUCTO {
-        string product_id PK
-        string product_category_name FK
-        int product_name_length
-        int product_description_length
-        int product_photos_qty
-        int product_weight_g
-        int product_length_cm
-        int product_height_cm
-        int product_width_cm
-    }
-
-    CATEGORIA {
-        string product_category_name PK
-        string product_category_name_english
-    }
-
-    VENDEDOR {
-        string seller_id PK
-        int seller_zip_code_prefix FK
-        string seller_city
-        string seller_state
-    }
-
-    PAGO {
-        string order_id PK, FK
-        int payment_sequential PK
-        string payment_type
-        int payment_installments
-        decimal payment_value
-    }
-
-    RESENA {
-        string review_id PK
-        string order_id FK
-        int review_score
-        string review_comment_title
-        string review_comment_message
-        datetime review_creation_date
-        datetime review_answer_timestamp
-    }
-
-    UBICACION {
-        int geolocation_zip_code_prefix PK
-        string geolocation_city
-        string geolocation_state
-        decimal geolocation_lat
-        decimal geolocation_lng
-    }
+    classDef entidad fill:#ffffff,stroke:#1f2937,stroke-width:1.8px,color:#111827;
+    classDef relacion fill:#fff7ed,stroke:#c2410c,stroke-width:1.5px,color:#7c2d12;
+    classDef atributo fill:#eef6ff,stroke:#2563eb,stroke-width:1px,color:#1e3a8a;
+    classDef clave fill:#ecfdf5,stroke:#047857,stroke-width:1.2px,color:#064e3b;
 ```
+
+El diagrama anterior usa una vista conceptual: las entidades aparecen como rectangulos, las relaciones como rombos y los atributos como nodos asociados. Se omiten tipos de datos, PK/FK fisicas e implementaciones para evitar que el modelo se lea como un esquema relacional.
 
 ## Entidades principales
 
