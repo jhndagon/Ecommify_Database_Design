@@ -146,7 +146,7 @@ Guardar reseñas con texto, etiquetas, señales de moderación o enriquecimiento
 ### Índices sugeridos
 
 ```javascript
-db.product_reviews.createIndex({ review_id: 1 }, { unique: true });
+db.product_reviews.createIndex({ review_id: 1, order_id: 1, product_id: 1 }, { unique: true });
 db.product_reviews.createIndex({ product_id: 1, score: -1 });
 db.product_reviews.createIndex({ customer_unique_id: 1 });
 db.product_reviews.createIndex({ "content.message": "text", "content.title": "text" });
@@ -310,6 +310,8 @@ db.search_documents.createIndex({ "ranking_signals.orders_count": -1 });
 
 `product_catalog` y `search_documents` guardan datos descriptivos de categoría o vendedor para lectura rápida, pero mantienen `product_id`, `seller_ids` y otras claves como referencias al sistema transaccional.
 
+`product_reviews` mantiene `review_id`, `order_id` y `product_id` porque las reseñas del dataset pertenecen a la orden y pueden relacionarse con mas de un producto.
+
 ### Attribute Pattern
 
 `product_catalog.attributes` permite especificaciones distintas por categoría sin agregar columnas nuevas por cada tipo de producto.
@@ -341,3 +343,10 @@ db.search_documents.createIndex({ "ranking_signals.orders_count": -1 });
 - Reindexación programada de `search_documents` cuando cambien categorías, métricas de ranking o atributos del producto.
 - Validaciones periódicas comparando conteos por `product_id`, `review_id` y `customer_unique_id` contra PostgreSQL.
 
+## Scripts ejecutables
+
+- `tools/build_mongodb_read_models.py` genera archivos JSONL desde los CSV locales.
+- `mongodb/scripts/001_create_collections.js` crea colecciones con JSON Schema.
+- `mongodb/scripts/002_create_indexes.js` aplica indices compuestos, parciales, texto y wildcard.
+- `mongodb/queries/001_optimized_find_queries.js` captura `.explain("executionStats")` para consultas find.
+- `mongodb/queries/002_aggregation_pipelines.js` captura `.explain("executionStats")` para pipelines analiticos.

@@ -205,6 +205,9 @@ CREATE INDEX IF NOT EXISTS idx_deliveries_estimated_at
 CREATE INDEX IF NOT EXISTS idx_reviews_order
     ON reviews (order_id);
 
+CREATE INDEX IF NOT EXISTS idx_reviews_review_id
+    ON reviews (review_id);
+
 CREATE INDEX IF NOT EXISTS idx_reviews_score
     ON reviews (review_score);
 
@@ -246,4 +249,3 @@ CREATE INDEX IF NOT EXISTS idx_categories_name_en_trgm
 CREATE INDEX IF NOT EXISTS idx_locations_city_trgm
     ON locations
     USING GIN (city gin_trgm_ops);
-

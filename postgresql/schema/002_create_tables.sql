@@ -145,7 +145,7 @@ COMMENT ON COLUMN deliveries.estimated_delivery_window IS
 'TSRANGE opcional para representar promesa/ventana estimada de entrega cuando el negocio la defina.';
 
 CREATE TABLE IF NOT EXISTS reviews (
-    review_id TEXT PRIMARY KEY,
+    review_id TEXT NOT NULL,
     order_id TEXT NOT NULL,
     review_score INTEGER NOT NULL,
     review_comment_title TEXT,
@@ -154,11 +154,11 @@ CREATE TABLE IF NOT EXISTS reviews (
     review_answer_timestamp TIMESTAMP,
     review_tags TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
     review_metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (review_id, order_id)
 );
 
 COMMENT ON TABLE reviews IS
 'Reseñas de pedidos. Los comentarios son opcionales según el EDA y review_tags permite clasificaciones futuras sin desnormalizar el texto.';
 COMMENT ON COLUMN reviews.review_tags IS
 'Array para etiquetas derivadas de moderación, sentimiento o atención al cliente.';
-
