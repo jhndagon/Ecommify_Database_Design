@@ -1,0 +1,8 @@
+entidad,clave,filas,claves_unicas,duplicados
+customers,customer_id,99441,99441,0
+buyers,customer_unique_id,99441,96096,3345
+sellers,seller_id,3095,3095,0
+products,product_id,32951,32951,0
+orders,order_id,99441,99441,0
+reviews_by_review_id,review_id,99224,98410,814
+reviews_by_review_order,review_id + order_id,99224,99224,0

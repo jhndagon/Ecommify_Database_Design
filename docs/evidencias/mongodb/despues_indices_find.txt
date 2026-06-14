@@ -1,0 +1,819 @@
+product_catalog category/rating query
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'ecommify.product_catalog',
+    parsedQuery: {
+      '$and': [
+        {
+          'category.name': {
+            '$eq': 'beleza_saude'
+          }
+        },
+        {
+          'catalog_metrics.avg_price': {
+            '$lte': 250
+          }
+        },
+        {
+          'catalog_metrics.avg_price': {
+            '$gte': 25
+          }
+        }
+      ]
+    },
+    indexFilterSet: false,
+    queryHash: '39C8114F',
+    planCacheShapeHash: '39C8114F',
+    planCacheKey: 'B02411A6',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'LIMIT',
+      limitAmount: 20,
+      inputStage: {
+        stage: 'PROJECTION_DEFAULT',
+        transformBy: {
+          _id: 0,
+          product_id: 1,
+          category: 1,
+          'catalog_metrics.avg_price': 1,
+          'catalog_metrics.avg_review_score': 1
+        },
+        inputStage: {
+          stage: 'FETCH',
+          inputStage: {
+            stage: 'IXSCAN',
+            keyPattern: {
+              'category.name': 1,
+              'catalog_metrics.avg_review_score': -1,
+              'catalog_metrics.avg_price': 1
+            },
+            indexName: 'idx_product_catalog_category_score_price',
+            isMultiKey: false,
+            multiKeyPaths: {
+              'category.name': [],
+              'catalog_metrics.avg_review_score': [],
+              'catalog_metrics.avg_price': []
+            },
+            isUnique: false,
+            isSparse: false,
+            isPartial: false,
+            indexVersion: 2,
+            direction: 'forward',
+            indexBounds: {
+              'category.name': [
+                '["beleza_saude", "beleza_saude"]'
+              ],
+              'catalog_metrics.avg_review_score': [
+                '[MaxKey, MinKey]'
+              ],
+              'catalog_metrics.avg_price': [
+                '[25, 250]'
+              ]
+            }
+          }
+        }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 20,
+    executionTimeMillis: 0,
+    totalKeysExamined: 21,
+    totalDocsExamined: 20,
+    executionStages: {
+      isCached: false,
+      stage: 'LIMIT',
+      nReturned: 20,
+      executionTimeMillisEstimate: 0,
+      works: 22,
+      advanced: 20,
+      needTime: 1,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      limitAmount: 20,
+      inputStage: {
+        stage: 'PROJECTION_DEFAULT',
+        nReturned: 20,
+        executionTimeMillisEstimate: 0,
+        works: 21,
+        advanced: 20,
+        needTime: 1,
+        needYield: 0,
+        saveState: 0,
+        restoreState: 0,
+        isEOF: 0,
+        transformBy: {
+          _id: 0,
+          product_id: 1,
+          category: 1,
+          'catalog_metrics.avg_price': 1,
+          'catalog_metrics.avg_review_score': 1
+        },
+        inputStage: {
+          stage: 'FETCH',
+          nReturned: 20,
+          executionTimeMillisEstimate: 0,
+          works: 21,
+          advanced: 20,
+          needTime: 1,
+          needYield: 0,
+          saveState: 0,
+          restoreState: 0,
+          isEOF: 0,
+          docsExamined: 20,
+          alreadyHasObj: 0,
+          inputStage: {
+            stage: 'IXSCAN',
+            nReturned: 20,
+            executionTimeMillisEstimate: 0,
+            works: 21,
+            advanced: 20,
+            needTime: 1,
+            needYield: 0,
+            saveState: 0,
+            restoreState: 0,
+            isEOF: 0,
+            keyPattern: {
+              'category.name': 1,
+              'catalog_metrics.avg_review_score': -1,
+              'catalog_metrics.avg_price': 1
+            },
+            indexName: 'idx_product_catalog_category_score_price',
+            isMultiKey: false,
+            multiKeyPaths: {
+              'category.name': [],
+              'catalog_metrics.avg_review_score': [],
+              'catalog_metrics.avg_price': []
+            },
+            isUnique: false,
+            isSparse: false,
+            isPartial: false,
+            indexVersion: 2,
+            direction: 'forward',
+            indexBounds: {
+              'category.name': [
+                '["beleza_saude", "beleza_saude"]'
+              ],
+              'catalog_metrics.avg_review_score': [
+                '[MaxKey, MinKey]'
+              ],
+              'catalog_metrics.avg_price': [
+                '[25, 250]'
+              ]
+            },
+            keysExamined: 21,
+            seeks: 2,
+            dupsTested: 0,
+            dupsDropped: 0
+          }
+        }
+      }
+    }
+  },
+  queryShapeHash: 'EA25478A4CCCB31D90BCB166A71BC8746CAFA98C041CC16FC3848E59F3CAE6A8',
+  command: {
+    find: 'product_catalog',
+    filter: {
+      'category.name': 'beleza_saude',
+      'catalog_metrics.avg_price': {
+        '$gte': 25,
+        '$lte': 250
+      }
+    },
+    sort: {
+      'catalog_metrics.avg_review_score': -1,
+      'catalog_metrics.avg_price': 1
+    },
+    projection: {
+      _id: 0,
+      product_id: 1,
+      category: 1,
+      'catalog_metrics.avg_price': 1,
+      'catalog_metrics.avg_review_score': 1
+    },
+    limit: 20,
+    '$db': 'ecommify'
+  },
+  serverInfo: {
+    host: 'ac-xz5blfj-shard-00-01.6utgglp.mongodb.net',
+    port: 27017,
+    version: '8.0.26',
+    gitVersion: 'a2c24805265db119cc39f2f54e067b4294a4ddd2'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 16793600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 33554432,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1781387934, i: 8 }),
+    signature: {
+      hash: Binary.createFromBase64('btQh56Nnq16xBbdUDuLPF3aVWl4=', 0),
+      keyId: Long('7594470234891747352')
+    }
+  },
+  operationTime: Timestamp({ t: 1781387934, i: 8 })
+}
+product_reviews text-bearing reviews by product
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'ecommify.product_reviews',
+    parsedQuery: {
+      '$and': [
+        {
+          'content.has_text': {
+            '$eq': true
+          }
+        },
+        {
+          product_id: {
+            '$eq': '99a4788cb24856965c36a24e339b6058'
+          }
+        }
+      ]
+    },
+    indexFilterSet: false,
+    queryHash: '5EE84543',
+    planCacheShapeHash: '5EE84543',
+    planCacheKey: '30DCEE5F',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'PROJECTION_DEFAULT',
+      transformBy: {
+        _id: 0,
+        review_id: 1,
+        order_id: 1,
+        product_id: 1,
+        score: 1,
+        'timeline.created_at': 1
+      },
+      inputStage: {
+        stage: 'SORT',
+        sortPattern: {
+          score: -1,
+          'timeline.created_at': -1
+        },
+        memLimit: 33554432,
+        limitAmount: 25,
+        type: 'simple',
+        inputStage: {
+          stage: 'COLLSCAN',
+          filter: {
+            '$and': [
+              {
+                'content.has_text': {
+                  '$eq': true
+                }
+              },
+              {
+                product_id: {
+                  '$eq': '99a4788cb24856965c36a24e339b6058'
+                }
+              }
+            ]
+          },
+          direction: 'forward'
+        }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 25,
+    executionTimeMillis: 90,
+    totalKeysExamined: 0,
+    totalDocsExamined: 102230,
+    executionStages: {
+      isCached: false,
+      stage: 'PROJECTION_DEFAULT',
+      nReturned: 25,
+      executionTimeMillisEstimate: 91,
+      works: 102257,
+      advanced: 25,
+      needTime: 102231,
+      needYield: 0,
+      saveState: 6,
+      restoreState: 6,
+      isEOF: 1,
+      transformBy: {
+        _id: 0,
+        review_id: 1,
+        order_id: 1,
+        product_id: 1,
+        score: 1,
+        'timeline.created_at': 1
+      },
+      inputStage: {
+        stage: 'SORT',
+        nReturned: 25,
+        executionTimeMillisEstimate: 91,
+        works: 102257,
+        advanced: 25,
+        needTime: 102231,
+        needYield: 0,
+        saveState: 6,
+        restoreState: 6,
+        isEOF: 1,
+        sortPattern: {
+          score: -1,
+          'timeline.created_at': -1
+        },
+        memLimit: 33554432,
+        limitAmount: 25,
+        type: 'simple',
+        totalDataSizeSorted: 21071,
+        usedDisk: false,
+        spills: 0,
+        spilledDataStorageSize: 0,
+        inputStage: {
+          stage: 'COLLSCAN',
+          filter: {
+            '$and': [
+              {
+                'content.has_text': {
+                  '$eq': true
+                }
+              },
+              {
+                product_id: {
+                  '$eq': '99a4788cb24856965c36a24e339b6058'
+                }
+              }
+            ]
+          },
+          nReturned: 226,
+          executionTimeMillisEstimate: 90,
+          works: 102231,
+          advanced: 226,
+          needTime: 102004,
+          needYield: 0,
+          saveState: 6,
+          restoreState: 6,
+          isEOF: 1,
+          direction: 'forward',
+          docsExamined: 102230
+        }
+      }
+    }
+  },
+  queryShapeHash: '1C383D5735E65315D8100387A61D72FCFBD9EA1EA2AA3BFEE576F43FD0881720',
+  command: {
+    find: 'product_reviews',
+    filter: {
+      product_id: '99a4788cb24856965c36a24e339b6058',
+      'content.has_text': true
+    },
+    sort: {
+      score: -1,
+      'timeline.created_at': -1
+    },
+    projection: {
+      _id: 0,
+      review_id: 1,
+      order_id: 1,
+      product_id: 1,
+      score: 1,
+      'timeline.created_at': 1
+    },
+    limit: 25,
+    '$db': 'ecommify'
+  },
+  serverInfo: {
+    host: 'ac-xz5blfj-shard-00-01.6utgglp.mongodb.net',
+    port: 27017,
+    version: '8.0.26',
+    gitVersion: 'a2c24805265db119cc39f2f54e067b4294a4ddd2'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 16793600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 33554432,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1781387935, i: 2 }),
+    signature: {
+      hash: Binary.createFromBase64('XsBaf7k2hHtK4RxWu5PHOt81UC0=', 0),
+      keyId: Long('7594470234891747352')
+    }
+  },
+  operationTime: Timestamp({ t: 1781387935, i: 2 })
+}
+search_documents category rank query
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'ecommify.search_documents',
+    parsedQuery: {
+      '$and': [
+        {
+          'category.name': {
+            '$eq': 'moveis_decoracao'
+          }
+        },
+        {
+          entity_type: {
+            '$eq': 'product'
+          }
+        }
+      ]
+    },
+    indexFilterSet: false,
+    queryHash: 'F348F1F2',
+    planCacheShapeHash: 'F348F1F2',
+    planCacheKey: '1FD3D73A',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'PROJECTION_DEFAULT',
+      transformBy: {
+        _id: 0,
+        entity_id: 1,
+        title: 1,
+        'ranking_signals.orders_count': 1,
+        'ranking_signals.avg_review_score': 1
+      },
+      inputStage: {
+        stage: 'SORT',
+        sortPattern: {
+          'ranking_signals.orders_count': -1
+        },
+        memLimit: 33554432,
+        limitAmount: 20,
+        type: 'simple',
+        inputStage: {
+          stage: 'COLLSCAN',
+          filter: {
+            '$and': [
+              {
+                'category.name': {
+                  '$eq': 'moveis_decoracao'
+                }
+              },
+              {
+                entity_type: {
+                  '$eq': 'product'
+                }
+              }
+            ]
+          },
+          direction: 'forward'
+        }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 20,
+    executionTimeMillis: 29,
+    totalKeysExamined: 0,
+    totalDocsExamined: 32951,
+    executionStages: {
+      isCached: false,
+      stage: 'PROJECTION_DEFAULT',
+      nReturned: 20,
+      executionTimeMillisEstimate: 30,
+      works: 32973,
+      advanced: 20,
+      needTime: 32952,
+      needYield: 0,
+      saveState: 2,
+      restoreState: 2,
+      isEOF: 1,
+      transformBy: {
+        _id: 0,
+        entity_id: 1,
+        title: 1,
+        'ranking_signals.orders_count': 1,
+        'ranking_signals.avg_review_score': 1
+      },
+      inputStage: {
+        stage: 'SORT',
+        nReturned: 20,
+        executionTimeMillisEstimate: 28,
+        works: 32973,
+        advanced: 20,
+        needTime: 32952,
+        needYield: 0,
+        saveState: 2,
+        restoreState: 2,
+        isEOF: 1,
+        sortPattern: {
+          'ranking_signals.orders_count': -1
+        },
+        memLimit: 33554432,
+        limitAmount: 20,
+        type: 'simple',
+        totalDataSizeSorted: 17852,
+        usedDisk: false,
+        spills: 0,
+        spilledDataStorageSize: 0,
+        inputStage: {
+          stage: 'COLLSCAN',
+          filter: {
+            '$and': [
+              {
+                'category.name': {
+                  '$eq': 'moveis_decoracao'
+                }
+              },
+              {
+                entity_type: {
+                  '$eq': 'product'
+                }
+              }
+            ]
+          },
+          nReturned: 2657,
+          executionTimeMillisEstimate: 25,
+          works: 32952,
+          advanced: 2657,
+          needTime: 30294,
+          needYield: 0,
+          saveState: 2,
+          restoreState: 2,
+          isEOF: 1,
+          direction: 'forward',
+          docsExamined: 32951
+        }
+      }
+    }
+  },
+  queryShapeHash: '9D2B4E896C4E2CC29A1CF5424BCC0D0E4489A08AAB58CB7451BBA0CACC17821A',
+  command: {
+    find: 'search_documents',
+    filter: {
+      entity_type: 'product',
+      'category.name': 'moveis_decoracao'
+    },
+    sort: {
+      'ranking_signals.orders_count': -1
+    },
+    projection: {
+      _id: 0,
+      entity_id: 1,
+      title: 1,
+      'ranking_signals.orders_count': 1,
+      'ranking_signals.avg_review_score': 1
+    },
+    limit: 20,
+    '$db': 'ecommify'
+  },
+  serverInfo: {
+    host: 'ac-xz5blfj-shard-00-01.6utgglp.mongodb.net',
+    port: 27017,
+    version: '8.0.26',
+    gitVersion: 'a2c24805265db119cc39f2f54e067b4294a4ddd2'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 16793600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 33554432,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1781387935, i: 5 }),
+    signature: {
+      hash: Binary.createFromBase64('XsBaf7k2hHtK4RxWu5PHOt81UC0=', 0),
+      keyId: Long('7594470234891747352')
+    }
+  },
+  operationTime: Timestamp({ t: 1781387935, i: 5 })
+}
+customer segment and recency query
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'ecommify.customer_behavior_summary',
+    parsedQuery: {
+      '$and': [
+        {
+          segments: {
+            '$eq': 'repeat'
+          }
+        },
+        {
+          'rfm.last_purchase_at': {
+            '$gte': ISODate('2018-01-01T00:00:00.000Z')
+          }
+        }
+      ]
+    },
+    indexFilterSet: false,
+    queryHash: 'F6B2E817',
+    planCacheShapeHash: 'F6B2E817',
+    planCacheKey: '6873451B',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'PROJECTION_SIMPLE',
+      transformBy: {
+        _id: 0,
+        customer_unique_id: 1,
+        segments: 1,
+        rfm: 1
+      },
+      inputStage: {
+        stage: 'SORT',
+        sortPattern: {
+          'rfm.last_purchase_at': -1
+        },
+        memLimit: 33554432,
+        limitAmount: 25,
+        type: 'simple',
+        inputStage: {
+          stage: 'COLLSCAN',
+          filter: {
+            '$and': [
+              {
+                segments: {
+                  '$eq': 'repeat'
+                }
+              },
+              {
+                'rfm.last_purchase_at': {
+                  '$gte': ISODate('2018-01-01T00:00:00.000Z')
+                }
+              }
+            ]
+          },
+          direction: 'forward'
+        }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 25,
+    executionTimeMillis: 92,
+    totalKeysExamined: 0,
+    totalDocsExamined: 95420,
+    executionStages: {
+      isCached: false,
+      stage: 'PROJECTION_SIMPLE',
+      nReturned: 25,
+      executionTimeMillisEstimate: 88,
+      works: 95447,
+      advanced: 25,
+      needTime: 95421,
+      needYield: 0,
+      saveState: 6,
+      restoreState: 6,
+      isEOF: 1,
+      transformBy: {
+        _id: 0,
+        customer_unique_id: 1,
+        segments: 1,
+        rfm: 1
+      },
+      inputStage: {
+        stage: 'SORT',
+        nReturned: 25,
+        executionTimeMillisEstimate: 87,
+        works: 95447,
+        advanced: 25,
+        needTime: 95421,
+        needYield: 0,
+        saveState: 6,
+        restoreState: 6,
+        isEOF: 1,
+        sortPattern: {
+          'rfm.last_purchase_at': -1
+        },
+        memLimit: 33554432,
+        limitAmount: 25,
+        type: 'simple',
+        totalDataSizeSorted: 28476,
+        usedDisk: false,
+        spills: 0,
+        spilledDataStorageSize: 0,
+        inputStage: {
+          stage: 'COLLSCAN',
+          filter: {
+            '$and': [
+              {
+                segments: {
+                  '$eq': 'repeat'
+                }
+              },
+              {
+                'rfm.last_purchase_at': {
+                  '$gte': ISODate('2018-01-01T00:00:00.000Z')
+                }
+              }
+            ]
+          },
+          nReturned: 161,
+          executionTimeMillisEstimate: 85,
+          works: 95421,
+          advanced: 161,
+          needTime: 95259,
+          needYield: 0,
+          saveState: 6,
+          restoreState: 6,
+          isEOF: 1,
+          direction: 'forward',
+          docsExamined: 95420
+        }
+      }
+    }
+  },
+  queryShapeHash: '3DCBEEE6C9483475E7A83AF593946853C7C37307825520A388AEF08908ADDA38',
+  command: {
+    find: 'customer_behavior_summary',
+    filter: {
+      segments: 'repeat',
+      'rfm.last_purchase_at': {
+        '$gte': ISODate('2018-01-01T00:00:00.000Z')
+      }
+    },
+    sort: {
+      'rfm.last_purchase_at': -1
+    },
+    projection: {
+      _id: 0,
+      customer_unique_id: 1,
+      segments: 1,
+      rfm: 1
+    },
+    limit: 25,
+    '$db': 'ecommify'
+  },
+  serverInfo: {
+    host: 'ac-xz5blfj-shard-00-01.6utgglp.mongodb.net',
+    port: 27017,
+    version: '8.0.26',
+    gitVersion: 'a2c24805265db119cc39f2f54e067b4294a4ddd2'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 16793600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 33554432,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1781387935, i: 8 }),
+    signature: {
+      hash: Binary.createFromBase64('XsBaf7k2hHtK4RxWu5PHOt81UC0=', 0),
+      keyId: Long('7594470234891747352')
+    }
+  },
+  operationTime: Timestamp({ t: 1781387935, i: 8 })
+}
+

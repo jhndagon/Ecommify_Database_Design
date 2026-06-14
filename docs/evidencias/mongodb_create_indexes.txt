@@ -1,0 +1,4 @@
+
+MongoServerError: Error in specification { key: { catalog_metrics.avg_review_score: -1 }, name: "idx_product_catalog_reviewed_partial", partialFilterExpression: { catalog_metrics.avg_review_score: { $exists: true, $ne: null } }, v: 2 } :: caused by :: Expression not supported in partial index: $not
+    catalog_metrics.avg_review_score $eq null
+

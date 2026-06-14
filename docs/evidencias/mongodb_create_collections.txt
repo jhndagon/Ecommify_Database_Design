@@ -1,0 +1,2 @@
+Collections ready in database: ecommify
+

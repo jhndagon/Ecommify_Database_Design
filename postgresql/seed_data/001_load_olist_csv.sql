@@ -350,8 +350,20 @@ INSERT INTO deliveries (
 )
 SELECT
     order_id,
-    order_delivered_carrier_date,
-    order_delivered_customer_date,
+    CASE
+        WHEN order_delivered_carrier_date IS NOT NULL
+         AND order_delivered_customer_date IS NOT NULL
+         AND order_delivered_customer_date < order_delivered_carrier_date
+        THEN NULL
+        ELSE order_delivered_carrier_date
+    END,
+    CASE
+        WHEN order_delivered_carrier_date IS NOT NULL
+         AND order_delivered_customer_date IS NOT NULL
+         AND order_delivered_customer_date < order_delivered_carrier_date
+        THEN NULL
+        ELSE order_delivered_customer_date
+    END,
     order_estimated_delivery_date,
     CASE
         WHEN order_delivered_carrier_date IS NOT NULL

@@ -1,5 +1,7 @@
 const databaseName = process.env.MONGODB_DATABASE || db.getName();
 const targetDb = db.getSiblingDB(databaseName);
+const benchmarkSampleSize = 5000;
+const benchmarkMaxTimeMs = 120000;
 
 const reviewCategoryPipeline = [
   {
@@ -11,6 +13,7 @@ const reviewCategoryPipeline = [
       score: { $gte: 1 },
     },
   },
+  { $limit: benchmarkSampleSize },
   {
     $lookup: {
       from: "product_catalog",
@@ -60,7 +63,10 @@ print("Review sentiment proxy by product category");
 printjson(
   targetDb.product_reviews
     .explain("executionStats")
-    .aggregate(reviewCategoryPipeline, { allowDiskUse: true }),
+    .aggregate(reviewCategoryPipeline, {
+      allowDiskUse: true,
+      maxTimeMS: benchmarkMaxTimeMs,
+    }),
 );
 
 const searchQualityPipeline = [
@@ -95,5 +101,8 @@ print("Search document quality by price bucket");
 printjson(
   targetDb.search_documents
     .explain("executionStats")
-    .aggregate(searchQualityPipeline, { allowDiskUse: true }),
+    .aggregate(searchQualityPipeline, {
+      allowDiskUse: true,
+      maxTimeMS: benchmarkMaxTimeMs,
+    }),
 );

@@ -1,7 +1,9 @@
 const databaseName = process.env.MONGODB_DATABASE || db.getName();
 const targetDb = db.getSiblingDB(databaseName);
 
-targetDb.product_catalog.createIndexes([
+targetDb.runCommand({
+  createIndexes: "product_catalog",
+  indexes: [
   {
     key: { product_id: 1 },
     name: "ux_product_catalog_product_id",
@@ -22,15 +24,18 @@ targetDb.product_catalog.createIndexes([
   {
     key: { "catalog_metrics.avg_review_score": -1 },
     name: "idx_product_catalog_reviewed_partial",
-    partialFilterExpression: { "catalog_metrics.avg_review_score": { $exists: true, $ne: null } },
+    partialFilterExpression: { "catalog_metrics.avg_review_score": { $type: "number" } },
   },
   {
     key: { "attributes.$**": 1 },
     name: "idx_product_catalog_attributes_wildcard",
   },
-]);
+  ],
+});
 
-targetDb.product_reviews.createIndexes([
+targetDb.runCommand({
+  createIndexes: "product_reviews",
+  indexes: [
   {
     key: { review_id: 1, order_id: 1, product_id: 1 },
     name: "ux_product_reviews_review_order_product",
@@ -39,6 +44,10 @@ targetDb.product_reviews.createIndexes([
   {
     key: { product_id: 1, score: -1, "timeline.created_at": -1 },
     name: "idx_product_reviews_product_score_created",
+  },
+  {
+    key: { "timeline.created_at": 1, score: 1 },
+    name: "idx_product_reviews_created_score",
   },
   {
     key: { customer_unique_id: 1, "timeline.created_at": -1 },
@@ -53,10 +62,14 @@ targetDb.product_reviews.createIndexes([
     key: { "content.message": "text", "content.title": "text", tags: "text" },
     name: "idx_product_reviews_text_search",
     default_language: "portuguese",
+    language_override: "__mongo_text_language",
   },
-]);
+  ],
+});
 
-targetDb.customer_behavior_summary.createIndexes([
+targetDb.runCommand({
+  createIndexes: "customer_behavior_summary",
+  indexes: [
   {
     key: { customer_unique_id: 1 },
     name: "ux_customer_behavior_unique_id",
@@ -75,9 +88,12 @@ targetDb.customer_behavior_summary.createIndexes([
     name: "idx_customer_behavior_lifetime_value",
     partialFilterExpression: { "rfm.orders_count": { $gte: 2 } },
   },
-]);
+  ],
+});
 
-targetDb.search_documents.createIndexes([
+targetDb.runCommand({
+  createIndexes: "search_documents",
+  indexes: [
   {
     key: { entity_type: 1, entity_id: 1 },
     name: "ux_search_documents_entity",
@@ -100,8 +116,9 @@ targetDb.search_documents.createIndexes([
   {
     key: { "ranking_signals.avg_review_score": -1, "ranking_signals.orders_count": -1 },
     name: "idx_search_documents_quality_rank_partial",
-    partialFilterExpression: { "ranking_signals.avg_review_score": { $exists: true, $ne: null } },
+    partialFilterExpression: { "ranking_signals.avg_review_score": { $type: "number" } },
   },
-]);
+  ],
+});
 
 print(`Indexes ready in database: ${databaseName}`);

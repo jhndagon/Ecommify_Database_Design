@@ -1,0 +1,23 @@
+
+2026-06-13T15:21:42.361-0500	connected to: mongodb+srv://[**REDACTED**]@cluster0.6utgglp.mongodb.net/ecommify?appName=Cluster0&retryWrites=true&w=majority
+2026-06-13T15:21:45.365-0500	[........................] ecommify.product_catalog	786KB/24.1MB (3.2%)
+2026-06-13T15:21:48.362-0500	[##......................] ecommify.product_catalog	2.23MB/24.1MB (9.3%)
+2026-06-13T15:21:51.362-0500	[####....................] ecommify.product_catalog	4.42MB/24.1MB (18.4%)
+2026-06-13T15:21:54.362-0500	[#####...................] ecommify.product_catalog	5.15MB/24.1MB (21.4%)
+2026-06-13T15:21:57.361-0500	[######..................] ecommify.product_catalog	6.04MB/24.1MB (25.1%)
+2026-06-13T15:22:00.361-0500	[#######.................] ecommify.product_catalog	7.34MB/24.1MB (30.5%)
+2026-06-13T15:22:03.361-0500	[#######.................] ecommify.product_catalog	7.34MB/24.1MB (30.5%)
+2026-06-13T15:22:06.362-0500	[########................] ecommify.product_catalog	8.80MB/24.1MB (36.6%)
+2026-06-13T15:22:09.363-0500	[#########...............] ecommify.product_catalog	9.53MB/24.1MB (39.6%)
+2026-06-13T15:22:12.362-0500	[##########..............] ecommify.product_catalog	11.0MB/24.1MB (45.7%)
+2026-06-13T15:22:15.362-0500	[###########.............] ecommify.product_catalog	11.7MB/24.1MB (48.7%)
+2026-06-13T15:22:18.361-0500	[#############...........] ecommify.product_catalog	13.2MB/24.1MB (55.0%)
+2026-06-13T15:22:21.362-0500	[#############...........] ecommify.product_catalog	13.9MB/24.1MB (58.0%)
+2026-06-13T15:22:24.362-0500	[################........] ecommify.product_catalog	16.1MB/24.1MB (66.9%)
+2026-06-13T15:22:27.362-0500	[##################......] ecommify.product_catalog	18.3MB/24.1MB (76.0%)
+2026-06-13T15:22:30.362-0500	[###################.....] ecommify.product_catalog	19.8MB/24.1MB (82.1%)
+2026-06-13T15:22:33.362-0500	[####################....] ecommify.product_catalog	20.5MB/24.1MB (85.1%)
+2026-06-13T15:22:36.361-0500	[#####################...] ecommify.product_catalog	21.9MB/24.1MB (91.2%)
+2026-06-13T15:22:39.362-0500	[#######################.] ecommify.product_catalog	23.4MB/24.1MB (97.3%)
+2026-06-13T15:22:41.354-0500	[########################] ecommify.product_catalog	24.1MB/24.1MB (100.0%)
+2026-06-13T15:22:41.354-0500	0 document(s) imported successfully. 0 document(s) failed to import.

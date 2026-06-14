@@ -1,0 +1,16 @@
+CREATE MATERIALIZED VIEW
+COMMENT
+CREATE INDEX
+CREATE MATERIALIZED VIEW
+COMMENT
+CREATE INDEX
+CREATE MATERIALIZED VIEW
+COMMENT
+CREATE INDEX
+
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/004_materialized_views.sql:21: NOTICE:  relation "mv_sales_by_category_monthly" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/004_materialized_views.sql:27: NOTICE:  relation "ux_mv_sales_by_category_monthly" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/004_materialized_views.sql:53: NOTICE:  relation "mv_customer_segments" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/004_materialized_views.sql:59: NOTICE:  relation "ux_mv_customer_segments" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/004_materialized_views.sql:77: NOTICE:  relation "mv_delivery_performance_by_state" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/004_materialized_views.sql:83: NOTICE:  relation "ux_mv_delivery_performance_by_state" already exists, skipping

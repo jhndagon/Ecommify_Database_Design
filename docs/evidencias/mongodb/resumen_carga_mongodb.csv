@@ -1,0 +1,5 @@
+collection,jsonl_path,documents_generated,size_bytes,documents_imported,documents_failed,import_duration_seconds,atlas_load_status
+product_catalog,mongodb/generated/product_catalog.jsonl,32951,25222687,32951,0,35.523,completed
+product_reviews,mongodb/generated/product_reviews.jsonl,102230,77892014,102230,0,104.129,completed
+customer_behavior_summary,mongodb/generated/customer_behavior_summary.jsonl,95420,81000537,95420,0,88.109,completed
+search_documents,mongodb/generated/search_documents.jsonl,32951,27091041,32951,0,34.14,completed

@@ -1,0 +1,2 @@
+[{"collection":"product_catalog","deleted":32951},{"collection":"product_reviews","deleted":102230},{"collection":"customer_behavior_summary","deleted":95420},{"collection":"search_documents","deleted":32951}]
+

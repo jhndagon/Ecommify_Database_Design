@@ -1,0 +1,7 @@
+CREATE EXTENSION
+CREATE EXTENSION
+CREATE EXTENSION
+
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/001_create_extensions.sql:5: NOTICE:  extension "pgcrypto" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/001_create_extensions.sql:9: NOTICE:  extension "pg_trgm" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/001_create_extensions.sql:13: NOTICE:  extension "postgis" already exists, skipping

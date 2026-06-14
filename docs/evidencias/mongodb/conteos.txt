@@ -1,0 +1,2 @@
+[{"coleccion":"product_catalog","documentos":32951},{"coleccion":"product_reviews","documentos":102230},{"coleccion":"customer_behavior_summary","documentos":95420},{"coleccion":"search_documents","documentos":32951}]
+

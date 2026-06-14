@@ -1,0 +1,2 @@
+[{"collection":"product_catalog","dropped":true},{"collection":"product_reviews","dropped":true},{"collection":"customer_behavior_summary","dropped":true},{"collection":"search_documents","dropped":true}]
+

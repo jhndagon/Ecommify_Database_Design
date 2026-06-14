@@ -1,0 +1,15 @@
+
+2026-06-13T16:53:34.606-0500	connected to: mongodb+srv://[**REDACTED**]@cluster0.6utgglp.mongodb.net/ecommify?appName=Cluster0&retryWrites=true&w=majority
+2026-06-13T16:53:37.607-0500	[##......................] ecommify.product_catalog	2.95MB/24.1MB (12.2%)
+2026-06-13T16:53:40.608-0500	[#####...................] ecommify.product_catalog	5.14MB/24.1MB (21.4%)
+2026-06-13T16:53:43.606-0500	[#######.................] ecommify.product_catalog	7.33MB/24.1MB (30.5%)
+2026-06-13T16:53:46.607-0500	[#########...............] ecommify.product_catalog	9.52MB/24.1MB (39.6%)
+2026-06-13T16:53:49.607-0500	[###########.............] ecommify.product_catalog	11.7MB/24.1MB (48.7%)
+2026-06-13T16:53:52.607-0500	[#############...........] ecommify.product_catalog	13.9MB/24.1MB (57.8%)
+2026-06-13T16:53:55.607-0500	[################........] ecommify.product_catalog	16.1MB/24.1MB (66.9%)
+2026-06-13T16:53:58.607-0500	[##################......] ecommify.product_catalog	18.3MB/24.1MB (76.0%)
+2026-06-13T16:54:01.607-0500	[####################....] ecommify.product_catalog	20.5MB/24.1MB (85.1%)
+2026-06-13T16:54:04.607-0500	[######################..] ecommify.product_catalog	22.7MB/24.1MB (94.2%)
+2026-06-13T16:54:07.607-0500	[########################] ecommify.product_catalog	24.1MB/24.1MB (100.0%)
+2026-06-13T16:54:10.129-0500	[########################] ecommify.product_catalog	24.1MB/24.1MB (100.0%)
+2026-06-13T16:54:10.129-0500	32951 document(s) imported successfully. 0 document(s) failed to import.

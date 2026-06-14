@@ -1,0 +1,872 @@
+Review sentiment proxy by product category
+{
+  explainVersion: '1',
+  stages: [
+    {
+      '$cursor': {
+        queryPlanner: {
+          namespace: 'ecommify.product_reviews',
+          parsedQuery: {
+            '$and': [
+              {
+                'timeline.created_at': {
+                  '$lt': ISODate('2019-01-01T00:00:00.000Z')
+                }
+              },
+              {
+                score: {
+                  '$gte': 1
+                }
+              },
+              {
+                'timeline.created_at': {
+                  '$gte': ISODate('2018-01-01T00:00:00.000Z')
+                }
+              }
+            ]
+          },
+          indexFilterSet: false,
+          queryHash: 'F5584EC8',
+          planCacheShapeHash: 'F5584EC8',
+          planCacheKey: '2D9FC278',
+          optimizationTimeMillis: 0,
+          maxIndexedOrSolutionsReached: false,
+          maxIndexedAndSolutionsReached: false,
+          maxScansToExplodeReached: false,
+          prunedSimilarIndexes: false,
+          winningPlan: {
+            isCached: false,
+            stage: 'LIMIT',
+            limitAmount: 5000,
+            inputStage: {
+              stage: 'PROJECTION_DEFAULT',
+              transformBy: {
+                'content.has_text': 1,
+                product_id: 1,
+                score: 1,
+                _id: 0
+              },
+              inputStage: {
+                stage: 'COLLSCAN',
+                filter: {
+                  '$and': [
+                    {
+                      'timeline.created_at': {
+                        '$lt': ISODate('2019-01-01T00:00:00.000Z')
+                      }
+                    },
+                    {
+                      score: {
+                        '$gte': 1
+                      }
+                    },
+                    {
+                      'timeline.created_at': {
+                        '$gte': ISODate('2018-01-01T00:00:00.000Z')
+                      }
+                    }
+                  ]
+                },
+                direction: 'forward'
+              }
+            }
+          },
+          rejectedPlans: []
+        },
+        executionStats: {
+          executionSuccess: true,
+          nReturned: 5000,
+          executionTimeMillis: 299,
+          totalKeysExamined: 0,
+          totalDocsExamined: 8743,
+          executionStages: {
+            isCached: false,
+            stage: 'LIMIT',
+            nReturned: 5000,
+            executionTimeMillisEstimate: 15,
+            works: 8744,
+            advanced: 5000,
+            needTime: 3743,
+            needYield: 0,
+            saveState: 2,
+            restoreState: 2,
+            isEOF: 1,
+            limitAmount: 5000,
+            inputStage: {
+              stage: 'PROJECTION_DEFAULT',
+              nReturned: 5000,
+              executionTimeMillisEstimate: 15,
+              works: 8743,
+              advanced: 5000,
+              needTime: 3743,
+              needYield: 0,
+              saveState: 2,
+              restoreState: 2,
+              isEOF: 0,
+              transformBy: {
+                'content.has_text': 1,
+                product_id: 1,
+                score: 1,
+                _id: 0
+              },
+              inputStage: {
+                stage: 'COLLSCAN',
+                filter: {
+                  '$and': [
+                    {
+                      'timeline.created_at': {
+                        '$lt': ISODate('2019-01-01T00:00:00.000Z')
+                      }
+                    },
+                    {
+                      score: {
+                        '$gte': 1
+                      }
+                    },
+                    {
+                      'timeline.created_at': {
+                        '$gte': ISODate('2018-01-01T00:00:00.000Z')
+                      }
+                    }
+                  ]
+                },
+                nReturned: 5000,
+                executionTimeMillisEstimate: 13,
+                works: 8743,
+                advanced: 5000,
+                needTime: 3743,
+                needYield: 0,
+                saveState: 2,
+                restoreState: 2,
+                isEOF: 0,
+                direction: 'forward',
+                docsExamined: 8743
+              }
+            }
+          }
+        }
+      },
+      nReturned: Long('5000'),
+      executionTimeMillisEstimate: Long('15')
+    },
+    {
+      '$lookup': {
+        from: 'product_catalog',
+        as: 'product',
+        localField: 'product_id',
+        foreignField: 'product_id',
+        unwinding: {
+          preserveNullAndEmptyArrays: false
+        }
+      },
+      totalDocsExamined: Long('5001'),
+      totalKeysExamined: Long('5001'),
+      collectionScans: Long('0'),
+      indexesUsed: [
+        'ux_product_catalog_product_id'
+      ],
+      nReturned: Long('5000'),
+      executionTimeMillisEstimate: Long('297')
+    },
+    {
+      '$group': {
+        _id: '$product.category.name_english',
+        reviews_count: {
+          '$sum': {
+            '$const': 1
+          }
+        },
+        avg_score: {
+          '$avg': '$score'
+        },
+        text_reviews_count: {
+          '$sum': {
+            '$cond': [
+              '$content.has_text',
+              {
+                '$const': 1
+              },
+              {
+                '$const': 0
+              }
+            ]
+          }
+        },
+        products: {
+          '$addToSet': '$product_id'
+        }
+      },
+      maxAccumulatorMemoryUsageBytes: {
+        reviews_count: Long('8320'),
+        avg_score: Long('6760'),
+        text_reviews_count: Long('8320'),
+        products: Long('262704')
+      },
+      totalOutputDataSizeBytes: Long('285081'),
+      usedDisk: false,
+      spills: Long('0'),
+      spilledDataStorageSize: Long('0'),
+      numBytesSpilledEstimate: Long('0'),
+      spilledRecords: Long('0'),
+      nReturned: Long('65'),
+      executionTimeMillisEstimate: Long('299')
+    },
+    {
+      '$addFields': {
+        category_name: {
+          '$ifNull': [
+            '$_id',
+            {
+              '$const': 'uncategorized'
+            }
+          ]
+        },
+        products_count: {
+          '$size': [
+            '$products'
+          ]
+        },
+        text_review_ratio: {
+          '$cond': [
+            {
+              '$eq': [
+                '$reviews_count',
+                {
+                  '$const': 0
+                }
+              ]
+            },
+            {
+              '$const': 0
+            },
+            {
+              '$divide': [
+                '$text_reviews_count',
+                '$reviews_count'
+              ]
+            }
+          ]
+        }
+      },
+      nReturned: Long('65'),
+      executionTimeMillisEstimate: Long('299')
+    },
+    {
+      '$project': {
+        category_name: true,
+        reviews_count: true,
+        products_count: true,
+        avg_score: {
+          '$round': [
+            '$avg_score',
+            {
+              '$const': 2
+            }
+          ]
+        },
+        text_review_ratio: {
+          '$round': [
+            '$text_review_ratio',
+            {
+              '$const': 4
+            }
+          ]
+        },
+        _id: false
+      },
+      nReturned: Long('65'),
+      executionTimeMillisEstimate: Long('299')
+    },
+    {
+      '$sort': {
+        sortKey: {
+          avg_score: -1,
+          reviews_count: -1
+        },
+        limit: Long('15')
+      },
+      totalDataSizeSortedBytesEstimate: Long('7158'),
+      usedDisk: false,
+      spills: Long('0'),
+      spilledDataStorageSize: Long('0'),
+      nReturned: Long('15'),
+      executionTimeMillisEstimate: Long('299')
+    }
+  ],
+  queryShapeHash: 'A3AE30B17C1F4ECE59EE46626CDDF2130D175343E74F5BC9DFDDDCFD927C4682',
+  serverInfo: {
+    host: 'ac-xz5blfj-shard-00-01.6utgglp.mongodb.net',
+    port: 27017,
+    version: '8.0.26',
+    gitVersion: 'a2c24805265db119cc39f2f54e067b4294a4ddd2'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 16793600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 33554432,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  command: {
+    aggregate: 'product_reviews',
+    pipeline: [
+      {
+        '$match': {
+          'timeline.created_at': {
+            '$gte': ISODate('2018-01-01T00:00:00.000Z'),
+            '$lt': ISODate('2019-01-01T00:00:00.000Z')
+          },
+          score: {
+            '$gte': 1
+          }
+        }
+      },
+      {
+        '$limit': 5000
+      },
+      {
+        '$lookup': {
+          from: 'product_catalog',
+          localField: 'product_id',
+          foreignField: 'product_id',
+          as: 'product'
+        }
+      },
+      {
+        '$unwind': '$product'
+      },
+      {
+        '$group': {
+          _id: '$product.category.name_english',
+          reviews_count: {
+            '$sum': 1
+          },
+          avg_score: {
+            '$avg': '$score'
+          },
+          text_reviews_count: {
+            '$sum': {
+              '$cond': [
+                '$content.has_text',
+                1,
+                0
+              ]
+            }
+          },
+          products: {
+            '$addToSet': '$product_id'
+          }
+        }
+      },
+      {
+        '$addFields': {
+          category_name: {
+            '$ifNull': [
+              '$_id',
+              'uncategorized'
+            ]
+          },
+          products_count: {
+            '$size': '$products'
+          },
+          text_review_ratio: {
+            '$cond': [
+              {
+                '$eq': [
+                  '$reviews_count',
+                  0
+                ]
+              },
+              0,
+              {
+                '$divide': [
+                  '$text_reviews_count',
+                  '$reviews_count'
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        '$project': {
+          _id: 0,
+          category_name: 1,
+          reviews_count: 1,
+          products_count: 1,
+          avg_score: {
+            '$round': [
+              '$avg_score',
+              2
+            ]
+          },
+          text_review_ratio: {
+            '$round': [
+              '$text_review_ratio',
+              4
+            ]
+          }
+        }
+      },
+      {
+        '$sort': {
+          avg_score: -1,
+          reviews_count: -1
+        }
+      },
+      {
+        '$limit': 15
+      }
+    ],
+    allowDiskUse: true,
+    cursor: {},
+    maxTimeMS: 120000,
+    '$db': 'ecommify'
+  },
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1781387937, i: 2 }),
+    signature: {
+      hash: Binary.createFromBase64('FXhF1a8aLSv/OI4MrbqNjsgbGHg=', 0),
+      keyId: Long('7594470234891747352')
+    }
+  },
+  operationTime: Timestamp({ t: 1781387937, i: 2 })
+}
+Search document quality by price bucket
+{
+  explainVersion: '2',
+  stages: [
+    {
+      '$cursor': {
+        queryPlanner: {
+          namespace: 'ecommify.search_documents',
+          parsedQuery: {
+            '$and': [
+              {
+                entity_type: {
+                  '$eq': 'product'
+                }
+              },
+              {
+                'ranking_signals.orders_count': {
+                  '$gte': 1
+                }
+              }
+            ]
+          },
+          indexFilterSet: false,
+          queryHash: 'B97292E5',
+          planCacheShapeHash: 'B97292E5',
+          planCacheKey: '2C7BF901',
+          optimizationTimeMillis: 0,
+          maxIndexedOrSolutionsReached: false,
+          maxIndexedAndSolutionsReached: false,
+          maxScansToExplodeReached: false,
+          prunedSimilarIndexes: false,
+          winningPlan: {
+            isCached: false,
+            queryPlan: {
+              stage: 'GROUP',
+              planNodeId: 3,
+              inputStage: {
+                stage: 'COLLSCAN',
+                planNodeId: 1,
+                filter: {
+                  '$and': [
+                    {
+                      entity_type: {
+                        '$eq': 'product'
+                      }
+                    },
+                    {
+                      'ranking_signals.orders_count': {
+                        '$gte': 1
+                      }
+                    }
+                  ]
+                },
+                direction: 'forward'
+              }
+            },
+            slotBasedPlan: {
+              slots: '$$RESULT=s22 env: {  }',
+              stages: '[3] project [s22 = newObj("_id", s13, "products_count", s19, "avg_orders", s20, "avg_review_score", s21)] \n' +
+                '[3] project [s19 = (convert ( s14, int32) ?: s14), s20 = \n' +
+                '    if (s16 == 0ll) \n' +
+                '    then null \n' +
+                '    else (doubleDoubleSumFinalize(s15) / s16) \n' +
+                ', s21 = \n' +
+                '    if (s18 == 0ll) \n' +
+                '    then null \n' +
+                '    else (doubleDoubleSumFinalize(s17) / s18) \n' +
+                '] \n' +
+                '[3] group [s13] [s14 = count(), s15 = aggDoubleDoubleSum(s5), s16 = sum(\n' +
+                '    if ((typeMatch(s5, 1088) ?: true) || !(isNumber(s5))) \n' +
+                '    then 0ll \n' +
+                '    else 1ll \n' +
+                '), s17 = aggDoubleDoubleSum(s7), s18 = sum(\n' +
+                '    if ((typeMatch(s7, 1088) ?: true) || !(isNumber(s7))) \n' +
+                '    then 0ll \n' +
+                '    else 1ll \n' +
+                ')] spillSlots[s8, s9, s10, s11, s12] mergingExprs[sum(s8), aggMergeDoubleDoubleSums(s9), sum(s10), aggMergeDoubleDoubleSums(s11), sum(s12)] \n' +
+                '[3] project [s13 = \n' +
+                '    if ((((s6 <=> 0) >= 0) ?: ((exists(s6) && typeMatch(s6, -65)) >= true)) && (((s6 <=> 25) < 0) ?: ((exists(s6) && typeMatch(s6, -65)) < true))) \n' +
+                '    then 0 \n' +
+                '    else \n' +
+                '        if ((((s6 <=> 25) >= 0) ?: ((exists(s6) && typeMatch(s6, -65)) >= true)) && (((s6 <=> 50) < 0) ?: ((exists(s6) && typeMatch(s6, -65)) < true))) \n' +
+                '        then 25 \n' +
+                '        else \n' +
+                '            if ((((s6 <=> 50) >= 0) ?: ((exists(s6) && typeMatch(s6, -65)) >= true)) && (((s6 <=> 100) < 0) ?: ((exists(s6) && typeMatch(s6, -65)) < true))) \n' +
+                '            then 50 \n' +
+                '            else \n' +
+                '                if ((((s6 <=> 100) >= 0) ?: ((exists(s6) && typeMatch(s6, -65)) >= true)) && (((s6 <=> 250) < 0) ?: ((exists(s6) && typeMatch(s6, -65)) < true))) \n' +
+                '                then 100 \n' +
+                '                else \n' +
+                '                    if ((((s6 <=> 250) >= 0) ?: ((exists(s6) && typeMatch(s6, -65)) >= true)) && (((s6 <=> 500) < 0) ?: ((exists(s6) && typeMatch(s6, -65)) < true))) \n' +
+                '                    then 250 \n' +
+                '                    else \n' +
+                '                        if ((((s6 <=> 500) >= 0) ?: ((exists(s6) && typeMatch(s6, -65)) >= true)) && (((s6 <=> 1000) < 0) ?: ((exists(s6) && typeMatch(s6, -65)) < true))) \n' +
+                '                        then 500 \n' +
+                '                        else \n' +
+                '                            if ((((s6 <=> 1000) >= 0) ?: ((exists(s6) && typeMatch(s6, -65)) >= true)) && (((s6 <=> 5000) < 0) ?: ((exists(s6) && typeMatch(s6, -65)) < true))) \n' +
+                '                            then 1000 \n' +
+                '                            else "outlier_or_missing" \n' +
+                '] \n' +
+                '[3] project [s5 = traverseP(s1, lambda(l10.0) { getField(move(l10.0), "orders_count") }, 1), s6 = traverseP(s1, lambda(l11.0) { getField(move(l11.0), "avg_price") }, 1), s7 = traverseP(s1, lambda(l12.0) { getField(move(l12.0), "avg_review_score") }, 1)] \n' +
+                '[1] filter {(traverseF(s2, lambda(l4.0) { ((move(l4.0) == "product") ?: false) }, false) && traverseF(s1, lambda(l5.0) { traverseF(getField(move(l5.0), "orders_count"), lambda(l6.0) { ((move(l6.0) >= 1) ?: false) }, false) }, false))} \n' +
+                '[1] scan s3 s4 none none none none none none lowPriority [s1 = ranking_signals, s2 = entity_type] @"75284dbd-56c1-4951-b6de-ca79f297bf38" true false '
+            }
+          },
+          rejectedPlans: []
+        },
+        executionStats: {
+          executionSuccess: true,
+          nReturned: 8,
+          executionTimeMillis: 74,
+          totalKeysExamined: 0,
+          totalDocsExamined: 32951,
+          executionStages: {
+            stage: 'project',
+            planNodeId: 3,
+            nReturned: 8,
+            executionTimeMillisEstimate: 69,
+            opens: 1,
+            closes: 1,
+            saveState: 5,
+            restoreState: 5,
+            isEOF: 1,
+            projections: {
+              '22': 'newObj("_id", s13, "products_count", s19, "avg_orders", s20, "avg_review_score", s21) '
+            },
+            inputStage: {
+              stage: 'project',
+              planNodeId: 3,
+              nReturned: 8,
+              executionTimeMillisEstimate: 69,
+              opens: 1,
+              closes: 1,
+              saveState: 5,
+              restoreState: 5,
+              isEOF: 1,
+              projections: {
+                '19': '(convert ( s14, int32) ?: s14) ',
+                '20': '\n' +
+                  '    if (s16 == 0ll) \n' +
+                  '    then null \n' +
+                  '    else (doubleDoubleSumFinalize(s15) / s16) \n',
+                '21': '\n' +
+                  '    if (s18 == 0ll) \n' +
+                  '    then null \n' +
+                  '    else (doubleDoubleSumFinalize(s17) / s18) \n'
+              },
+              inputStage: {
+                stage: 'group',
+                planNodeId: 3,
+                nReturned: 8,
+                executionTimeMillisEstimate: 69,
+                opens: 1,
+                closes: 1,
+                saveState: 5,
+                restoreState: 5,
+                isEOF: 1,
+                groupBySlots: [
+                  Long('13')
+                ],
+                expressions: {
+                  '14': 'count() ',
+                  '15': 'aggDoubleDoubleSum(s5) ',
+                  '16': 'sum(\n' +
+                    '    if ((typeMatch(s5, 1088) ?: true) || !(isNumber(s5))) \n' +
+                    '    then 0ll \n' +
+                    '    else 1ll \n' +
+                    ') ',
+                  '17': 'aggDoubleDoubleSum(s7) ',
+                  '18': 'sum(\n' +
+                    '    if ((typeMatch(s7, 1088) ?: true) || !(isNumber(s7))) \n' +
+                    '    then 0ll \n' +
+                    '    else 1ll \n' +
+                    ') ',
+                  initExprs: {
+                    '14': null,
+                    '15': null,
+                    '16': null,
+                    '17': null,
+                    '18': null
+                  }
+                },
+                mergingExprs: {
+                  '8': 'sum(s8) ',
+                  '9': 'aggMergeDoubleDoubleSums(s9) ',
+                  '10': 'sum(s10) ',
+                  '11': 'aggMergeDoubleDoubleSums(s11) ',
+                  '12': 'sum(s12) '
+                },
+                usedDisk: false,
+                spills: 0,
+                spilledBytes: 0,
+                spilledRecords: 0,
+                spilledDataStorageSize: 0,
+                inputStage: {
+                  stage: 'project',
+                  planNodeId: 3,
+                  nReturned: 32951,
+                  executionTimeMillisEstimate: 59,
+                  opens: 1,
+                  closes: 1,
+                  saveState: 5,
+                  restoreState: 5,
+                  isEOF: 1,
+                  projections: {
+                    '13': '\n' +
+                      '    if ((((s6 <=> 0) >= 0) ?: ((exists(s6) && typeMatch(s6, -65)) >= true)) && (((s6 <=> 25) < 0) ?: ((exists(s6) && typeMatch(s6, -65)) < true))) \n' +
+                      '    then 0 \n' +
+                      '    else \n' +
+                      '        if ((((s6 <=> 25) >= 0) ?: ((exists(s6) && typeMatch(s6, -65)) >= true)) && (((s6 <=> 50) < 0) ?: ((exists(s6) && typeMatch(s6, -65)) < true))) \n' +
+                      '        then 25 \n' +
+                      '        else \n' +
+                      '            if ((((s6 <=> 50) >= 0) ?: ((exists(s6) && typeMatch(s6, -65)) >= true)) && (((s6 <=> 100) < 0) ?: ((exists(s6) && typeMatch(s6, -65)) < true))) \n' +
+                      '            then 50 \n' +
+                      '            else \n' +
+                      '                if ((((s6 <=> 100) >= 0) ?: ((exists(s6) && typeMatch(s6, -65)) >= true)) && (((s6 <=> 250) < 0) ?: ((exists(s6) && typeMatch(s6, -65)) < true))) \n' +
+                      '                then 100 \n' +
+                      '                else \n' +
+                      '                    if ((((s6 <=> 250) >= 0) ?: ((exists(s6) && typeMatch(s6, -65)) >= true)) && (((s6 <=> 500) < 0) ?: ((exists(s6) && typeMatch(s6, -65)) < true))) \n' +
+                      '                    then 250 \n' +
+                      '                    else \n' +
+                      '                        if ((((s6 <=> 500) >= 0) ?: ((exists(s6) && typeMatch(s6, -65)) >= true)) && (((s6 <=> 1000) < 0) ?: ((exists(s6) && typeMatch(s6, -65)) < true))) \n' +
+                      '                        then 500 \n' +
+                      '                        else \n' +
+                      '                            if ((((s6 <=> 1000) >= 0) ?: ((exists(s6) && typeMatch(s6, -65)) >= true)) && (((s6 <=> 5000) < 0) ?: ((exists(s6) && typeMatch(s6, -65)) < true))) \n' +
+                      '                            then 1000 \n' +
+                      '                            else "outlier_or_missing" \n'
+                  },
+                  inputStage: {
+                    stage: 'project',
+                    planNodeId: 3,
+                    nReturned: 32951,
+                    executionTimeMillisEstimate: 41,
+                    opens: 1,
+                    closes: 1,
+                    saveState: 5,
+                    restoreState: 5,
+                    isEOF: 1,
+                    projections: {
+                      '5': 'traverseP(s1, lambda(l10.0) { getField(move(l10.0), "orders_count") }, 1) ',
+                      '6': 'traverseP(s1, lambda(l11.0) { getField(move(l11.0), "avg_price") }, 1) ',
+                      '7': 'traverseP(s1, lambda(l12.0) { getField(move(l12.0), "avg_review_score") }, 1) '
+                    },
+                    inputStage: {
+                      stage: 'filter',
+                      planNodeId: 1,
+                      nReturned: 32951,
+                      executionTimeMillisEstimate: 27,
+                      opens: 1,
+                      closes: 1,
+                      saveState: 5,
+                      restoreState: 5,
+                      isEOF: 1,
+                      numTested: 32951,
+                      filter: '(traverseF(s2, lambda(l4.0) { ((move(l4.0) == "product") ?: false) }, false) && traverseF(s1, lambda(l5.0) { traverseF(getField(move(l5.0), "orders_count"), lambda(l6.0) { ((move(l6.0) >= 1) ?: false) }, false) }, false)) ',
+                      inputStage: {
+                        stage: 'scan',
+                        planNodeId: 1,
+                        nReturned: 32951,
+                        executionTimeMillisEstimate: 15,
+                        opens: 1,
+                        closes: 1,
+                        saveState: 5,
+                        restoreState: 5,
+                        isEOF: 1,
+                        numReads: 32951,
+                        recordSlot: 3,
+                        recordIdSlot: 4,
+                        scanFieldNames: [
+                          'ranking_signals',
+                          'entity_type'
+                        ],
+                        scanFieldSlots: [
+                          Long('1'),
+                          Long('2')
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      nReturned: Long('8'),
+      executionTimeMillisEstimate: Long('70')
+    },
+    {
+      '$sort': {
+        sortKey: {
+          _id: 1
+        }
+      },
+      totalDataSizeSortedBytesEstimate: Long('3132'),
+      usedDisk: false,
+      spills: Long('0'),
+      spilledDataStorageSize: Long('0'),
+      nReturned: Long('8'),
+      executionTimeMillisEstimate: Long('70')
+    },
+    {
+      '$addFields': {
+        avg_orders: {
+          '$round': [
+            '$avg_orders',
+            {
+              '$const': 2
+            }
+          ]
+        },
+        avg_review_score: {
+          '$round': [
+            '$avg_review_score',
+            {
+              '$const': 2
+            }
+          ]
+        }
+      },
+      nReturned: Long('8'),
+      executionTimeMillisEstimate: Long('70')
+    },
+    {
+      '$sort': {
+        sortKey: {
+          products_count: -1
+        }
+      },
+      totalDataSizeSortedBytesEstimate: Long('3090'),
+      usedDisk: false,
+      spills: Long('0'),
+      spilledDataStorageSize: Long('0'),
+      nReturned: Long('8'),
+      executionTimeMillisEstimate: Long('70')
+    }
+  ],
+  queryShapeHash: '1E8D63AF7692E7452391589B026838620C089FC871354227817E1F94B949FA44',
+  serverInfo: {
+    host: 'ac-xz5blfj-shard-00-01.6utgglp.mongodb.net',
+    port: 27017,
+    version: '8.0.26',
+    gitVersion: 'a2c24805265db119cc39f2f54e067b4294a4ddd2'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 16793600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 33554432,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  command: {
+    aggregate: 'search_documents',
+    pipeline: [
+      {
+        '$match': {
+          entity_type: 'product',
+          'ranking_signals.orders_count': {
+            '$gte': 1
+          }
+        }
+      },
+      {
+        '$bucket': {
+          groupBy: '$ranking_signals.avg_price',
+          boundaries: [
+            0,
+            25,
+            50,
+            100,
+            250,
+            500,
+            1000,
+            5000
+          ],
+          default: 'outlier_or_missing',
+          output: {
+            products_count: {
+              '$sum': 1
+            },
+            avg_orders: {
+              '$avg': '$ranking_signals.orders_count'
+            },
+            avg_review_score: {
+              '$avg': '$ranking_signals.avg_review_score'
+            }
+          }
+        }
+      },
+      {
+        '$addFields': {
+          avg_orders: {
+            '$round': [
+              '$avg_orders',
+              2
+            ]
+          },
+          avg_review_score: {
+            '$round': [
+              '$avg_review_score',
+              2
+            ]
+          }
+        }
+      },
+      {
+        '$sort': {
+          products_count: -1
+        }
+      }
+    ],
+    allowDiskUse: true,
+    cursor: {},
+    maxTimeMS: 120000,
+    '$db': 'ecommify'
+  },
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1781387937, i: 9 }),
+    signature: {
+      hash: Binary.createFromBase64('FXhF1a8aLSv/OI4MrbqNjsgbGHg=', 0),
+      keyId: Long('7594470234891747352')
+    }
+  },
+  operationTime: Timestamp({ t: 1781387937, i: 9 })
+}
+

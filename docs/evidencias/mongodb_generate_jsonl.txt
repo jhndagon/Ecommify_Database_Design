@@ -1,0 +1,6 @@
+Wrote MongoDB read models to /Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/mongodb/generated
+product_catalog=32951
+product_reviews=102230
+customer_behavior_summary=95420
+search_documents=32951
+

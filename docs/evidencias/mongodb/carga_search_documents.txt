@@ -1,0 +1,15 @@
+
+2026-06-13T16:57:25.123-0500	connected to: mongodb+srv://[**REDACTED**]@cluster0.6utgglp.mongodb.net/ecommify?appName=Cluster0&retryWrites=true&w=majority
+2026-06-13T16:57:28.126-0500	[##......................] ecommify.search_documents	3.16MB/25.8MB (12.2%)
+2026-06-13T16:57:31.125-0500	[#####...................] ecommify.search_documents	5.52MB/25.8MB (21.4%)
+2026-06-13T16:57:34.124-0500	[#######.................] ecommify.search_documents	7.87MB/25.8MB (30.5%)
+2026-06-13T16:57:37.124-0500	[#########...............] ecommify.search_documents	10.2MB/25.8MB (39.5%)
+2026-06-13T16:57:40.124-0500	[###########.............] ecommify.search_documents	12.6MB/25.8MB (48.7%)
+2026-06-13T16:57:43.124-0500	[#############...........] ecommify.search_documents	14.9MB/25.8MB (57.8%)
+2026-06-13T16:57:46.124-0500	[################........] ecommify.search_documents	17.3MB/25.8MB (66.9%)
+2026-06-13T16:57:49.124-0500	[##################......] ecommify.search_documents	19.6MB/25.8MB (76.0%)
+2026-06-13T16:57:52.124-0500	[####################....] ecommify.search_documents	22.0MB/25.8MB (85.1%)
+2026-06-13T16:57:55.124-0500	[######################..] ecommify.search_documents	24.3MB/25.8MB (94.2%)
+2026-06-13T16:57:58.124-0500	[########################] ecommify.search_documents	25.8MB/25.8MB (100.0%)
+2026-06-13T16:57:59.263-0500	[########################] ecommify.search_documents	25.8MB/25.8MB (100.0%)
+2026-06-13T16:57:59.263-0500	32951 document(s) imported successfully. 0 document(s) failed to import.

@@ -1,0 +1,42 @@
+CREATE TABLE
+COMMENT
+CREATE TABLE
+COMMENT
+COMMENT
+COMMENT
+CREATE TABLE
+COMMENT
+CREATE TABLE
+COMMENT
+CREATE TABLE
+COMMENT
+CREATE TABLE
+COMMENT
+COMMENT
+COMMENT
+CREATE TABLE
+COMMENT
+COMMENT
+CREATE TABLE
+COMMENT
+CREATE TABLE
+COMMENT
+CREATE TABLE
+COMMENT
+COMMENT
+COMMENT
+CREATE TABLE
+COMMENT
+COMMENT
+
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/002_create_tables.sql:9: NOTICE:  relation "buyers" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/002_create_tables.sql:21: NOTICE:  relation "locations" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/002_create_tables.sql:37: NOTICE:  relation "customers" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/002_create_tables.sql:48: NOTICE:  relation "sellers" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/002_create_tables.sql:57: NOTICE:  relation "product_categories" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/002_create_tables.sql:75: NOTICE:  relation "products" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/002_create_tables.sql:92: NOTICE:  relation "orders" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/002_create_tables.sql:110: NOTICE:  relation "order_items" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/002_create_tables.sql:124: NOTICE:  relation "payments" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/002_create_tables.sql:138: NOTICE:  relation "deliveries" already exists, skipping
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/002_create_tables.sql:159: NOTICE:  relation "reviews" already exists, skipping

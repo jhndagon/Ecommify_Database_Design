@@ -8,8 +8,6 @@ Consolidar el modulo transaccional en PostgreSQL y el modulo documental/analitic
 
 ## Entregables incluidos
 
-- Documento tecnico: `docs/documento_tecnico_etapa_2.md`.
-- Guia para video: `docs/guia_video_etapa_2.md`.
 - Guia de evidencias: `docs/evidencias/README.md`.
 - Scripts DDL PostgreSQL: `postgresql/schema/`.
 - Carga CSV PostgreSQL: `postgresql/seed_data/001_load_olist_csv.sql`.
@@ -17,9 +15,11 @@ Consolidar el modulo transaccional en PostgreSQL y el modulo documental/analitic
 - Modelo MongoDB: `mongodb/schema/mongodb_collections.md`.
 - Scripts MongoDB de colecciones e indices: `mongodb/scripts/`.
 - Consultas y pipelines MongoDB con `.explain()`: `mongodb/queries/`.
-- Generador de read models MongoDB: `tools/build_mongodb_read_models.py`.
+- Generacion de read models MongoDB incluida en `notebooks/Etapa_2_MongoDB.ipynb`.
 - Notebook EDA: `notebooks/Data_Exploration_Analysis.ipynb`.
-- Notebook de optimizacion Etapa 2: `notebooks/Etapa_2_Optimizacion_Rendimiento.ipynb`.
+- Notebook PostgreSQL Etapa 2: `notebooks/Etapa_2_PostgreSQL.ipynb`.
+- Notebook MongoDB Etapa 2: `notebooks/Etapa_2_MongoDB.ipynb`.
+- Notebook de metricas: `notebooks/Metricas_desde_evidencias.ipynb`.
 - Resumen EDA: `docs/EDA_Resumen.md`.
 
 ## Estructura del repositorio
@@ -29,7 +29,6 @@ Ecommify_Database_Design/
 ├── README.md
 ├── data/
 ├── docs/
-│   ├── documento_tecnico_etapa_2.md
 │   ├── evidencias/
 │   └── figures/
 ├── mongodb/
@@ -40,8 +39,7 @@ Ecommify_Database_Design/
 │   ├── queries/
 │   ├── schema/
 │   └── seed_data/
-├── notebooks/
-└── tools/
+└── notebooks/
 ```
 
 ## Variables de entorno
@@ -86,7 +84,7 @@ El archivo `.env` no debe subirse al repositorio. Ya esta ignorado por `.gitigno
 
 ### Usar variables desde el notebook
 
-Los notebooks no siempre heredan las variables cargadas con `source .env` en otra terminal. El notebook `notebooks/Etapa_2_Optimizacion_Rendimiento.ipynb` incluye una celda inicial que carga `.env` directamente:
+Los notebooks no siempre heredan las variables cargadas con `source .env` en otra terminal. Los notebooks `notebooks/Etapa_2_PostgreSQL.ipynb` y `notebooks/Etapa_2_MongoDB.ipynb` incluyen una celda inicial que carga `.env` directamente:
 
 ```python
 load_env_file()
@@ -175,15 +173,12 @@ psql "$DATABASE_URL" -f postgresql/queries/002_explain_optimized.sql
 psql "$DATABASE_URL" -f postgresql/queries/003_materialized_view_checks.sql
 ```
 
-Para una comparacion antes/despues limpia, ejecutar el baseline antes de `postgresql/schema/003_constraints_indexes.sql` y `postgresql/schema/006_performance_indexes.sql`. El notebook `notebooks/Etapa_2_Optimizacion_Rendimiento.ipynb` separa esas fases.
+Para una comparacion antes/despues limpia, ejecutar el baseline antes de `postgresql/schema/003_constraints_indexes.sql` y `postgresql/schema/006_performance_indexes.sql`. El notebook `notebooks/Etapa_2_PostgreSQL.ipynb` separa esas fases.
 
 ## Setup MongoDB
 
-Generar read models locales:
-
-```bash
-python tools/build_mongodb_read_models.py
-```
+Generar los read models locales ejecutando la seccion 4 de
+`notebooks/Etapa_2_MongoDB.ipynb`.
 
 Crear colecciones, importar documentos y crear indices:
 
@@ -207,12 +202,8 @@ Para comparar rendimiento MongoDB, ejecutar las queries una vez antes de `mongod
 
 ## Validacion local
 
-El entorno local no incluye `psql` ni `mongosh`, por lo que la validacion automatica revisa estructura, sintaxis Python y presencia de artefactos:
-
-```bash
-python -m compileall tools
-python tools/validate_repository.py
-```
+Ejecutar los notebooks de PostgreSQL y MongoDB en orden. Luego ejecutar
+`notebooks/Metricas_desde_evidencias.ipynb` para revisar tablas, graficas y conclusiones.
 
 ## Herramientas del sistema
 
@@ -244,7 +235,7 @@ psql --version
 
 El notebook de optimizacion puede abrirse desde VS Code, Jupyter o Colab. Incluye inventario de datos, creacion y poblacion de PostgreSQL, generacion/importacion de colecciones MongoDB, captura de evidencias y exportacion de tablas base a `docs/evidencias/`.
 
-Si VS Code pide instalar `ipykernel` al abrir `notebooks/Etapa_2_Optimizacion_Rendimiento.ipynb`, crear un entorno virtual desde la raiz del repositorio e instalar el kernel.
+Si VS Code pide instalar `ipykernel` al abrir los notebooks de Etapa 2, crear un entorno virtual desde la raiz del repositorio e instalar el kernel.
 
 Primero validar la version de Python disponible. Se recomienda Python 3.10 o superior:
 

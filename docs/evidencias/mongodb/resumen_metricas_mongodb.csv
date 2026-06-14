@@ -1,0 +1,7 @@
+query,execution_time_before_ms,execution_time_after_ms,docs_examined_before,docs_examined_after,keys_examined_before,keys_examined_after,n_returned_before,n_returned_after,improvement_pct,status
+catalogo_categoria_rating,0,0,20,20,21,21,20,20,,comparison_complete
+reviews_producto,90,90,102230,102230,0,0,25,25,0.0,comparison_complete
+search_categoria,31,29,32951,32951,0,0,20,20,6.45,comparison_complete
+clientes_segmento,90,92,95420,95420,0,0,25,25,-2.22,comparison_complete
+pipeline_reviews_categoria,319,299,8743,8743,0,0,5000,5000,6.27,comparison_complete
+pipeline_catalogo_precio,73,74,32951,32951,0,0,8,8,-1.37,comparison_complete

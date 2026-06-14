@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>PostgreSQL - Tiempo de ejecucion antes vs despues</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #1f2933; }
+    h1 { font-size: 22px; margin-bottom: 18px; }
+    .row { display: grid; grid-template-columns: 230px 1fr 120px; gap: 12px; align-items: center; margin: 10px 0; }
+    .label { font-size: 13px; }
+    .bar-wrap { background: #e5e7eb; height: 22px; border-radius: 4px; overflow: hidden; }
+    .bar { height: 100%; }
+    .value { font-size: 13px; text-align: right; }
+  </style>
+</head>
+<body>
+  <h1>PostgreSQL - Tiempo de ejecucion antes vs despues</h1>
+
+    <div class="row">
+      <div class="label">ventas_categoria - antes</div>
+      <div class="bar-wrap"><div class="bar" style="width:100.00%; background:#2E7D32;"></div></div>
+      <div class="value">2814.01 ms</div>
+    </div>
+
+    <div class="row">
+      <div class="label">ventas_categoria - despues</div>
+      <div class="bar-wrap"><div class="bar" style="width:73.38%; background:#2E7D32;"></div></div>
+      <div class="value">2064.78 ms</div>
+    </div>
+
+    <div class="row">
+      <div class="label">logistica_estados - antes</div>
+      <div class="bar-wrap"><div class="bar" style="width:57.83%; background:#2E7D32;"></div></div>
+      <div class="value">1627.40 ms</div>
+    </div>
+
+    <div class="row">
+      <div class="label">logistica_estados - despues</div>
+      <div class="bar-wrap"><div class="bar" style="width:46.85%; background:#2E7D32;"></div></div>
+      <div class="value">1318.23 ms</div>
+    </div>
+
+    <div class="row">
+      <div class="label">historial_comprador - antes</div>
+      <div class="bar-wrap"><div class="bar" style="width:2.42%; background:#2E7D32;"></div></div>
+      <div class="value">68.23 ms</div>
+    </div>
+
+    <div class="row">
+      <div class="label">historial_comprador - despues</div>
+      <div class="bar-wrap"><div class="bar" style="width:2.66%; background:#2E7D32;"></div></div>
+      <div class="value">74.81 ms</div>
+    </div>
+
+    <div class="row">
+      <div class="label">busqueda_trigram - antes</div>
+      <div class="bar-wrap"><div class="bar" style="width:0.01%; background:#2E7D32;"></div></div>
+      <div class="value">0.30 ms</div>
+    </div>
+
+    <div class="row">
+      <div class="label">busqueda_trigram - despues</div>
+      <div class="bar-wrap"><div class="bar" style="width:0.03%; background:#2E7D32;"></div></div>
+      <div class="value">0.83 ms</div>
+    </div>
+
+</body>
+</html>

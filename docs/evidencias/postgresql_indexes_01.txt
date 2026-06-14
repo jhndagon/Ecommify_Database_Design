@@ -1,0 +1,2 @@
+
+psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/003_constraints_indexes.sql:7: ERROR:  constraint "fk_customers_buyer" for relation "customers" already exists
