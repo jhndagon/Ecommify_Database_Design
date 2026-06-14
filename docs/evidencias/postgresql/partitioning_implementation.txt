@@ -1,0 +1,126 @@
+psql:schema/005_partitioning_strategy.sql:22: NOTICE:  relation "orders_partitioned" already exists, skipping
+CREATE TABLE
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2016_01" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2016_02" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2016_03" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2016_04" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2016_05" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2016_06" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2016_07" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2016_08" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2016_09" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2016_10" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2016_11" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2016_12" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2017_01" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2017_02" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2017_03" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2017_04" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2017_05" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2017_06" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2017_07" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2017_08" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2017_09" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2017_10" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2017_11" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2017_12" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2018_01" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2018_02" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2018_03" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2018_04" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2018_05" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2018_06" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2018_07" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2018_08" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2018_09" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2018_10" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2018_11" already exists, skipping
+psql:schema/005_partitioning_strategy.sql:48: NOTICE:  relation "orders_partitioned_2018_12" already exists, skipping
+DO
+psql:schema/005_partitioning_strategy.sql:51: NOTICE:  relation "orders_partitioned_default" already exists, skipping
+CREATE TABLE
+psql:schema/005_partitioning_strategy.sql:54: NOTICE:  relation "idx_orders_partitioned_status_purchase" already exists, skipping
+CREATE INDEX
+psql:schema/005_partitioning_strategy.sql:57: NOTICE:  relation "idx_orders_partitioned_customer_purchase" already exists, skipping
+CREATE INDEX
+INSERT 0 99441
+ANALYZE
+DO
+                                                                                          QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ [                                                                                                                                                                                            +
+   {                                                                                                                                                                                          +
+     "Plan": {                                                                                                                                                                                +
+       "Node Type": "Aggregate",                                                                                                                                                              +
+       "Strategy": "Plain",                                                                                                                                                                   +
+       "Partial Mode": "Simple",                                                                                                                                                              +
+       "Parallel Aware": false,                                                                                                                                                               +
+       "Async Capable": false,                                                                                                                                                                +
+       "Startup Cost": 502.20,                                                                                                                                                                +
+       "Total Cost": 502.21,                                                                                                                                                                  +
+       "Plan Rows": 1,                                                                                                                                                                        +
+       "Plan Width": 8,                                                                                                                                                                       +
+       "Actual Startup Time": 1.943,                                                                                                                                                          +
+       "Actual Total Time": 1.944,                                                                                                                                                            +
+       "Actual Rows": 1,                                                                                                                                                                      +
+       "Actual Loops": 1,                                                                                                                                                                     +
+       "Shared Hit Blocks": 375,                                                                                                                                                              +
+       "Shared Read Blocks": 0,                                                                                                                                                               +
+       "Shared Dirtied Blocks": 0,                                                                                                                                                            +
+       "Shared Written Blocks": 0,                                                                                                                                                            +
+       "Local Hit Blocks": 0,                                                                                                                                                                 +
+       "Local Read Blocks": 0,                                                                                                                                                                +
+       "Local Dirtied Blocks": 0,                                                                                                                                                             +
+       "Local Written Blocks": 0,                                                                                                                                                             +
+       "Temp Read Blocks": 0,                                                                                                                                                                 +
+       "Temp Written Blocks": 0,                                                                                                                                                              +
+       "Plans": [                                                                                                                                                                             +
+         {                                                                                                                                                                                    +
+           "Node Type": "Seq Scan",                                                                                                                                                           +
+           "Parent Relationship": "Outer",                                                                                                                                                    +
+           "Parallel Aware": false,                                                                                                                                                           +
+           "Async Capable": false,                                                                                                                                                            +
+           "Relation Name": "orders_partitioned_2018_01",                                                                                                                                     +
+           "Alias": "orders_partitioned",                                                                                                                                                     +
+           "Startup Cost": 0.00,                                                                                                                                                              +
+           "Total Cost": 484.03,                                                                                                                                                              +
+           "Plan Rows": 7268,                                                                                                                                                                 +
+           "Plan Width": 0,                                                                                                                                                                   +
+           "Actual Startup Time": 0.117,                                                                                                                                                      +
+           "Actual Total Time": 1.412,                                                                                                                                                        +
+           "Actual Rows": 7269,                                                                                                                                                               +
+           "Actual Loops": 1,                                                                                                                                                                 +
+           "Filter": "((order_purchase_timestamp >= '2018-01-01 00:00:00'::timestamp without time zone) AND (order_purchase_timestamp < '2018-02-01 00:00:00'::timestamp without time zone))",+
+           "Rows Removed by Filter": 0,                                                                                                                                                       +
+           "Shared Hit Blocks": 375,                                                                                                                                                          +
+           "Shared Read Blocks": 0,                                                                                                                                                           +
+           "Shared Dirtied Blocks": 0,                                                                                                                                                        +
+           "Shared Written Blocks": 0,                                                                                                                                                        +
+           "Local Hit Blocks": 0,                                                                                                                                                             +
+           "Local Read Blocks": 0,                                                                                                                                                            +
+           "Local Dirtied Blocks": 0,                                                                                                                                                         +
+           "Local Written Blocks": 0,                                                                                                                                                         +
+           "Temp Read Blocks": 0,                                                                                                                                                             +
+           "Temp Written Blocks": 0                                                                                                                                                           +
+         }                                                                                                                                                                                    +
+       ]                                                                                                                                                                                      +
+     },                                                                                                                                                                                       +
+     "Planning": {                                                                                                                                                                            +
+       "Shared Hit Blocks": 3,                                                                                                                                                                +
+       "Shared Read Blocks": 0,                                                                                                                                                               +
+       "Shared Dirtied Blocks": 0,                                                                                                                                                            +
+       "Shared Written Blocks": 0,                                                                                                                                                            +
+       "Local Hit Blocks": 0,                                                                                                                                                                 +
+       "Local Read Blocks": 0,                                                                                                                                                                +
+       "Local Dirtied Blocks": 0,                                                                                                                                                             +
+       "Local Written Blocks": 0,                                                                                                                                                             +
+       "Temp Read Blocks": 0,                                                                                                                                                                 +
+       "Temp Written Blocks": 0                                                                                                                                                               +
+     },                                                                                                                                                                                       +
+     "Planning Time": 1.961,                                                                                                                                                                  +
+     "Triggers": [                                                                                                                                                                            +
+     ],                                                                                                                                                                                       +
+     "Execution Time": 1.976                                                                                                                                                                  +
+   }                                                                                                                                                                                          +
+ ]
+(1 row)

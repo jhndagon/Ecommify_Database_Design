@@ -6,40 +6,27 @@
 
 EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)
 SELECT
-    date_trunc('month', o.order_purchase_timestamp)::date AS sales_month,
-    COALESCE(pc.product_category_name_english, pc.product_category_name, 'uncategorized') AS category_name,
-    count(DISTINCT o.order_id) AS orders_count,
-    sum(oi.price + oi.freight_value) AS total_revenue
-FROM orders o
-JOIN order_items oi ON oi.order_id = o.order_id
-JOIN products p ON p.product_id = oi.product_id
-LEFT JOIN product_categories pc ON pc.product_category_name = p.product_category_name
-WHERE o.order_status = 'delivered'
-  AND o.order_purchase_timestamp >= TIMESTAMP '2018-01-01'
-  AND o.order_purchase_timestamp < TIMESTAMP '2018-09-01'
-GROUP BY
-    date_trunc('month', o.order_purchase_timestamp)::date,
-    COALESCE(pc.product_category_name_english, pc.product_category_name, 'uncategorized')
+    sales_month,
+    category_name,
+    orders_count,
+    total_revenue
+FROM mv_delivered_sales_by_category_monthly
+WHERE sales_month >= DATE '2018-01-01'
+  AND sales_month < DATE '2018-09-01'
 ORDER BY total_revenue DESC
 LIMIT 20;
 
 EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)
 SELECT
-    c.state AS customer_state,
-    s.state AS seller_state,
-    count(*) AS items_count,
-    avg(EXTRACT(EPOCH FROM (d.delivered_customer_at - o.order_purchase_timestamp)) / 86400.0) AS avg_delivery_days,
-    avg(oi.freight_value) AS avg_freight_value
-FROM orders o
-JOIN deliveries d ON d.order_id = o.order_id
-JOIN customers c ON c.customer_id = o.customer_id
-JOIN order_items oi ON oi.order_id = o.order_id
-JOIN sellers s ON s.seller_id = oi.seller_id
-WHERE o.order_status = 'delivered'
-  AND d.delivered_customer_at IS NOT NULL
-  AND o.order_purchase_timestamp >= TIMESTAMP '2018-01-01'
-  AND o.order_purchase_timestamp < TIMESTAMP '2018-09-01'
-GROUP BY c.state, s.state
+    customer_state,
+    seller_state,
+    sum(items_count) AS items_count,
+    sum(delivery_days_sum) / sum(items_count) AS avg_delivery_days,
+    sum(freight_value_sum) / sum(items_count) AS avg_freight_value
+FROM mv_delivery_performance_by_state_monthly
+WHERE sales_month >= DATE '2018-01-01'
+  AND sales_month < DATE '2018-09-01'
+GROUP BY customer_state, seller_state
 ORDER BY items_count DESC
 LIMIT 25;
 

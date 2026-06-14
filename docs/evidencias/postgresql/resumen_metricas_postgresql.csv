@@ -1,5 +1,5 @@
-query,execution_time_before_ms,execution_time_after_ms,shared_read_before,shared_read_after,improvement_pct,source
-ventas_categoria,2814.009,2064.78,522,0,26.62,resultados conservados en documento tecnico y graficas previas
-logistica_estados,1627.396,1318.235,0,0,19.0,resultados conservados en documento tecnico y graficas previas
-historial_comprador,68.228,74.812,59,33,-9.65,resultados conservados en documento tecnico y graficas previas
-busqueda_trigram,0.299,0.834,0,0,-178.93,resultados conservados en documento tecnico y graficas previas
+query,execution_time_before_ms,execution_time_after_ms,improvement_pct,source
+ventas_categoria,1435.599,6.762,99.53,baseline_explain.txt / optimized_explain.txt
+logistica_estados,2442.094,33.09,98.65,baseline_explain.txt / optimized_explain.txt
+historial_comprador,80.674,65.922,18.29,baseline_explain.txt / optimized_explain.txt
+busqueda_trigram,0.367,0.825,-124.8,baseline_explain.txt / optimized_explain.txt

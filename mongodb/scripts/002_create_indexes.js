@@ -42,10 +42,6 @@ targetDb.runCommand({
     unique: true,
   },
   {
-    key: { product_id: 1, score: -1, "timeline.created_at": -1 },
-    name: "idx_product_reviews_product_score_created",
-  },
-  {
     key: { "timeline.created_at": 1, score: 1 },
     name: "idx_product_reviews_created_score",
   },
@@ -54,8 +50,8 @@ targetDb.runCommand({
     name: "idx_product_reviews_customer_created",
   },
   {
-    key: { "content.has_text": 1, score: -1 },
-    name: "idx_product_reviews_text_score_partial",
+    key: { product_id: 1, score: -1, "timeline.created_at": -1 },
+    name: "idx_product_reviews_product_text_score_created",
     partialFilterExpression: { "content.has_text": true },
   },
   {
@@ -108,6 +104,14 @@ targetDb.runCommand({
   {
     key: { entity_type: 1, "category.name": 1, "ranking_signals.orders_count": -1 },
     name: "idx_search_documents_category_rank",
+  },
+  {
+    key: {
+      entity_type: 1,
+      "ranking_signals.orders_count": 1,
+      "ranking_signals.avg_price": 1,
+    },
+    name: "idx_search_documents_demand_price",
   },
   {
     key: { "filters.state_available": 1, "filters.price_bucket": 1 },

@@ -1,0 +1,23 @@
+psql:schema/004_materialized_views.sql:21: NOTICE:  relation "mv_sales_by_category_monthly" already exists, skipping
+CREATE MATERIALIZED VIEW
+COMMENT
+psql:schema/004_materialized_views.sql:27: NOTICE:  relation "ux_mv_sales_by_category_monthly" already exists, skipping
+CREATE INDEX
+psql:schema/004_materialized_views.sql:53: NOTICE:  relation "mv_customer_segments" already exists, skipping
+CREATE MATERIALIZED VIEW
+COMMENT
+psql:schema/004_materialized_views.sql:59: NOTICE:  relation "ux_mv_customer_segments" already exists, skipping
+CREATE INDEX
+psql:schema/004_materialized_views.sql:77: NOTICE:  relation "mv_delivery_performance_by_state" already exists, skipping
+CREATE MATERIALIZED VIEW
+COMMENT
+psql:schema/004_materialized_views.sql:83: NOTICE:  relation "ux_mv_delivery_performance_by_state" already exists, skipping
+CREATE INDEX
+psql:schema/004_materialized_views.sql:107: NOTICE:  relation "mv_delivered_sales_by_category_monthly" already exists, skipping
+CREATE MATERIALIZED VIEW
+psql:schema/004_materialized_views.sql:110: NOTICE:  relation "ux_mv_delivered_sales_category_month" already exists, skipping
+CREATE INDEX
+psql:schema/004_materialized_views.sql:134: NOTICE:  relation "mv_delivery_performance_by_state_monthly" already exists, skipping
+CREATE MATERIALIZED VIEW
+psql:schema/004_materialized_views.sql:141: NOTICE:  relation "ux_mv_delivery_state_monthly" already exists, skipping
+CREATE INDEX

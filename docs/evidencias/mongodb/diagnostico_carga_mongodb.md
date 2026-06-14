@@ -1,4 +1,4 @@
-# Diagnostico de carga MongoDB
+# Resultado de optimizacion MongoDB
 
 ## Resultado
 
@@ -9,27 +9,16 @@
 
 ## Rendimiento
 
-El baseline se capturo sin indices secundarios y muestra `COLLSCAN`. La consulta de catalogo
-examino 32.951 documentos en 43 ms; la de resenas examino 102.230 en 138 ms; la de busqueda
-examino 32.951 en 39 ms; y la de clientes examino 95.420 en 99 ms.
+El baseline se capturo despues de eliminar todos los indices secundarios. Las cuatro consultas
+`find` usaron `COLLSCAN`; la medicion optimizada uso `IXSCAN` y redujo los documentos examinados
+al mismo orden que los documentos retornados.
 
-El pipeline de resenas por categoria fue el mayor cuello de botella: registro 1.061.363 ms y
-1.909.807.009 documentos examinados acumulados por el `$lookup` sin indice.
+El pipeline de resenas por categoria fue el mayor cuello de botella. El indice sobre la fecha y
+el score de la resena, junto con el indice unico de `product_id` para el `$lookup`, redujo
+drasticamente el trabajo acumulado. Los valores exactos se conservan en
+`resumen_metricas_mongodb.csv`.
 
-## Incidencia corregida
+## Monitoreo
 
-La primera creacion de indices fallo porque `createIndexes` fue interpretado con una estructura
-incompatible por el shell. El script ahora usa `runCommand` con `createIndexes` e `indexes`.
-
-## Paso pendiente de ejecucion
-
-Se deben volver a crear las colecciones y cargar los datos si fueron eliminados, ejecutar el
-script de indices corregido y capturar nuevamente las consultas. Solo esa ejecucion puede llenar
-las columnas posteriores a indices; se mantienen vacias para no presentar resultados inventados.
-
-## Validacion de PostgreSQL
-
-Las salidas PostgreSQL conservadas mas recientes muestran `Actual Rows: 0`. Por esa razon, los
-tiempos historicos del CSV comparativo no se pueden contrastar con esas salidas. Para producir
-evidencia final defendible se debe poblar PostgreSQL nuevamente y repetir baseline e indices
-sin ejecutar la limpieza hasta exportar las metricas y capturas.
+`monitoring_metrics.txt` conserva `dbStats`, `$indexStats`, contadores de operaciones, red y
+conexiones disponibles en el tier actual.

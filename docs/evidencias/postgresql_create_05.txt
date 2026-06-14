@@ -1,5 +1,0 @@
-CREATE TABLE
-COMMENT
-INSERT 0 1
-
-psql:/Users/johndavidgonzalez/Documents/basedatos/Ecommify_Database_Design/postgresql/schema/005_partitioning_strategy.sql:15: NOTICE:  relation "partitioning_strategy" already exists, skipping

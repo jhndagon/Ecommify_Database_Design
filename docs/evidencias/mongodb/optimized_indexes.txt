@@ -1,0 +1,1 @@
+Indexes ready in database: ecommify

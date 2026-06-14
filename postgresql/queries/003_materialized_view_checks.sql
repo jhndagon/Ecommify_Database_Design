@@ -7,6 +7,8 @@
 REFRESH MATERIALIZED VIEW mv_sales_by_category_monthly;
 REFRESH MATERIALIZED VIEW mv_customer_segments;
 REFRESH MATERIALIZED VIEW mv_delivery_performance_by_state;
+REFRESH MATERIALIZED VIEW mv_delivered_sales_by_category_monthly;
+REFRESH MATERIALIZED VIEW mv_delivery_performance_by_state_monthly;
 
 EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)
 SELECT

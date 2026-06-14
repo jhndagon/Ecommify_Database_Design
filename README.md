@@ -154,23 +154,25 @@ Ejecutar desde la raiz del repositorio:
 psql "$DATABASE_URL" -f postgresql/schema/001_create_extensions.sql
 psql "$DATABASE_URL" -f postgresql/schema/002_create_tables.sql
 psql "$DATABASE_URL" -f postgresql/schema/004_materialized_views.sql
-psql "$DATABASE_URL" -f postgresql/schema/005_partitioning_strategy.sql
 psql "$DATABASE_URL" -f postgresql/seed_data/001_load_olist_csv.sql
 psql "$DATABASE_URL" -f postgresql/queries/000_analyze_database.sql
 psql "$DATABASE_URL" -f postgresql/schema/003_constraints_indexes.sql
 psql "$DATABASE_URL" -f postgresql/schema/006_performance_indexes.sql
+psql "$DATABASE_URL" -f postgresql/schema/005_partitioning_strategy.sql
 ```
 
-Para capturar evidencias:
+Para capturar un baseline limpio:
 
 ```bash
+psql "$DATABASE_URL" -f postgresql/queries/000_drop_benchmark_indexes.sql
 psql "$DATABASE_URL" -f postgresql/queries/000_analyze_database.sql
 psql "$DATABASE_URL" -f postgresql/queries/001_explain_baseline_without_secondary_indexes.sql
 psql "$DATABASE_URL" -f postgresql/schema/003_constraints_indexes.sql
 psql "$DATABASE_URL" -f postgresql/schema/006_performance_indexes.sql
-psql "$DATABASE_URL" -f postgresql/queries/000_analyze_database.sql
+psql "$DATABASE_URL" -f postgresql/schema/004_materialized_views.sql
 psql "$DATABASE_URL" -f postgresql/queries/002_explain_optimized.sql
-psql "$DATABASE_URL" -f postgresql/queries/003_materialized_view_checks.sql
+psql "$DATABASE_URL" -f postgresql/schema/005_partitioning_strategy.sql
+psql "$DATABASE_URL" -f postgresql/queries/004_partition_pruning_checks.sql
 ```
 
 Para una comparacion antes/despues limpia, ejecutar el baseline antes de `postgresql/schema/003_constraints_indexes.sql` y `postgresql/schema/006_performance_indexes.sql`. El notebook `notebooks/Etapa_2_PostgreSQL.ipynb` separa esas fases.
@@ -198,7 +200,18 @@ mongosh "$MONGODB_URI" mongodb/queries/001_optimized_find_queries.js
 mongosh "$MONGODB_URI" mongodb/queries/002_aggregation_pipelines.js
 ```
 
-Para comparar rendimiento MongoDB, ejecutar las queries una vez antes de `mongodb/scripts/002_create_indexes.js` y otra vez despues.
+Para comparar rendimiento MongoDB, eliminar primero los índices secundarios,
+ejecutar las consultas base, crear los índices y repetir las consultas:
+
+```bash
+mongosh "$MONGODB_URI" mongodb/scripts/000_drop_benchmark_indexes.js
+mongosh "$MONGODB_URI" mongodb/queries/001_optimized_find_queries.js
+mongosh "$MONGODB_URI" mongodb/queries/002_aggregation_pipelines.js
+mongosh "$MONGODB_URI" mongodb/scripts/002_create_indexes.js
+mongosh "$MONGODB_URI" mongodb/queries/001_optimized_find_queries.js
+mongosh "$MONGODB_URI" mongodb/queries/002_aggregation_pipelines.js
+mongosh "$MONGODB_URI" mongodb/queries/003_monitoring_metrics.js
+```
 
 ## Validacion local
 

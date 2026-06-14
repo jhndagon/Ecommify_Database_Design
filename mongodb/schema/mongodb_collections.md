@@ -345,7 +345,7 @@ db.search_documents.createIndex({ "ranking_signals.orders_count": -1 });
 
 ## Scripts ejecutables
 
-- `tools/build_mongodb_read_models.py` genera archivos JSONL desde los CSV locales.
+- La sección 4 de `notebooks/Etapa_2_MongoDB.ipynb` genera los archivos JSONL desde los CSV locales.
 - `mongodb/scripts/001_create_collections.js` crea colecciones con JSON Schema.
 - `mongodb/scripts/002_create_indexes.js` aplica indices compuestos, parciales, texto y wildcard.
 - `mongodb/queries/001_optimized_find_queries.js` captura `.explain("executionStats")` para consultas find.

@@ -1,11 +1,15 @@
 Timing is on.
 REFRESH MATERIALIZED VIEW
-Time: 888.065 ms
+Time: 4381.974 ms (00:04.382)
 REFRESH MATERIALIZED VIEW
-Time: 1282.199 ms (00:01.282)
+Time: 2695.662 ms (00:02.696)
 REFRESH MATERIALIZED VIEW
-Time: 1478.222 ms (00:01.478)
-                                                 QUERY PLAN                                                  
+Time: 5084.876 ms (00:05.085)
+REFRESH MATERIALIZED VIEW
+Time: 1333.292 ms (00:01.333)
+REFRESH MATERIALIZED VIEW
+Time: 901.785 ms
+                                                 QUERY PLAN
 -------------------------------------------------------------------------------------------------------------
  [                                                                                                          +
    {                                                                                                        +
@@ -17,8 +21,8 @@ Time: 1478.222 ms (00:01.478)
        "Total Cost": 52.81,                                                                                 +
        "Plan Rows": 20,                                                                                     +
        "Plan Width": 35,                                                                                    +
-       "Actual Startup Time": 5.624,                                                                        +
-       "Actual Total Time": 5.628,                                                                          +
+       "Actual Startup Time": 6.148,                                                                        +
+       "Actual Total Time": 6.153,                                                                          +
        "Actual Rows": 20,                                                                                   +
        "Actual Loops": 1,                                                                                   +
        "Shared Hit Blocks": 10,                                                                             +
@@ -41,8 +45,8 @@ Time: 1478.222 ms (00:01.478)
            "Total Cost": 54.09,                                                                             +
            "Plan Rows": 531,                                                                                +
            "Plan Width": 35,                                                                                +
-           "Actual Startup Time": 5.622,                                                                    +
-           "Actual Total Time": 5.624,                                                                      +
+           "Actual Startup Time": 6.147,                                                                    +
+           "Actual Total Time": 6.149,                                                                      +
            "Actual Rows": 20,                                                                               +
            "Actual Loops": 1,                                                                               +
            "Sort Key": ["total_revenue DESC"],                                                              +
@@ -73,8 +77,8 @@ Time: 1478.222 ms (00:01.478)
                "Total Cost": 38.63,                                                                         +
                "Plan Rows": 531,                                                                            +
                "Plan Width": 35,                                                                            +
-               "Actual Startup Time": 0.064,                                                                +
-               "Actual Total Time": 5.408,                                                                  +
+               "Actual Startup Time": 0.583,                                                                +
+               "Actual Total Time": 5.943,                                                                  +
                "Actual Rows": 531,                                                                          +
                "Actual Loops": 1,                                                                           +
                "Index Cond": "((sales_month >= '2018-01-01'::date) AND (sales_month < '2018-09-01'::date))",+
@@ -95,7 +99,7 @@ Time: 1478.222 ms (00:01.478)
        ]                                                                                                    +
      },                                                                                                     +
      "Planning": {                                                                                          +
-       "Shared Hit Blocks": 29,                                                                             +
+       "Shared Hit Blocks": 28,                                                                             +
        "Shared Read Blocks": 4,                                                                             +
        "Shared Dirtied Blocks": 0,                                                                          +
        "Shared Written Blocks": 0,                                                                          +
@@ -106,16 +110,16 @@ Time: 1478.222 ms (00:01.478)
        "Temp Read Blocks": 0,                                                                               +
        "Temp Written Blocks": 0                                                                             +
      },                                                                                                     +
-     "Planning Time": 6.998,                                                                                +
+     "Planning Time": 10.693,                                                                               +
      "Triggers": [                                                                                          +
      ],                                                                                                     +
-     "Execution Time": 6.948                                                                                +
+     "Execution Time": 6.194                                                                                +
    }                                                                                                        +
  ]
 (1 row)
 
-Time: 110.109 ms
-                       QUERY PLAN                       
+Time: 98.233 ms
+                       QUERY PLAN
 --------------------------------------------------------
  [                                                     +
    {                                                   +
@@ -127,8 +131,8 @@ Time: 110.109 ms
        "Total Cost": 2949.92,                          +
        "Plan Rows": 3,                                 +
        "Plan Width": 49,                               +
-       "Actual Startup Time": 417.774,                 +
-       "Actual Total Time": 417.775,                   +
+       "Actual Startup Time": 64.171,                  +
+       "Actual Total Time": 64.172,                    +
        "Actual Rows": 3,                               +
        "Actual Loops": 1,                              +
        "Sort Key": ["(count(*)) DESC"],                +
@@ -157,8 +161,8 @@ Time: 110.109 ms
            "Total Cost": 2949.89,                      +
            "Plan Rows": 3,                             +
            "Plan Width": 49,                           +
-           "Actual Startup Time": 417.737,             +
-           "Actual Total Time": 417.739,               +
+           "Actual Startup Time": 64.159,              +
+           "Actual Total Time": 64.162,                +
            "Actual Rows": 3,                           +
            "Actual Loops": 1,                          +
            "Group Key": ["segment"],                   +
@@ -188,8 +192,8 @@ Time: 110.109 ms
                "Total Cost": 2234.20,                  +
                "Plan Rows": 95420,                     +
                "Plan Width": 15,                       +
-               "Actual Startup Time": 0.068,           +
-               "Actual Total Time": 384.836,           +
+               "Actual Startup Time": 0.014,           +
+               "Actual Total Time": 33.310,            +
                "Actual Rows": 95420,                   +
                "Actual Loops": 1,                      +
                "Shared Hit Blocks": 1280,              +
@@ -208,7 +212,7 @@ Time: 110.109 ms
        ]                                               +
      },                                                +
      "Planning": {                                     +
-       "Shared Hit Blocks": 13,                        +
+       "Shared Hit Blocks": 15,                        +
        "Shared Read Blocks": 1,                        +
        "Shared Dirtied Blocks": 0,                     +
        "Shared Written Blocks": 0,                     +
@@ -219,16 +223,16 @@ Time: 110.109 ms
        "Temp Read Blocks": 0,                          +
        "Temp Written Blocks": 0                        +
      },                                                +
-     "Planning Time": 2.385,                           +
+     "Planning Time": 1.514,                           +
      "Triggers": [                                     +
      ],                                                +
-     "Execution Time": 419.699                         +
+     "Execution Time": 64.232                          +
    }                                                   +
  ]
 (1 row)
 
-Time: 499.928 ms
-                             QUERY PLAN                             
+Time: 139.109 ms
+                             QUERY PLAN
 --------------------------------------------------------------------
  [                                                                 +
    {                                                               +
@@ -240,8 +244,8 @@ Time: 499.928 ms
        "Total Cost": 23.81,                                        +
        "Plan Rows": 25,                                            +
        "Plan Width": 36,                                           +
-       "Actual Startup Time": 0.224,                               +
-       "Actual Total Time": 0.228,                                 +
+       "Actual Startup Time": 0.203,                               +
+       "Actual Total Time": 0.207,                                 +
        "Actual Rows": 25,                                          +
        "Actual Loops": 1,                                          +
        "Shared Hit Blocks": 8,                                     +
@@ -264,8 +268,8 @@ Time: 499.928 ms
            "Total Cost": 24.78,                                    +
            "Plan Rows": 412,                                       +
            "Plan Width": 36,                                       +
-           "Actual Startup Time": 0.223,                           +
-           "Actual Total Time": 0.224,                             +
+           "Actual Startup Time": 0.202,                           +
+           "Actual Total Time": 0.204,                             +
            "Actual Rows": 25,                                      +
            "Actual Loops": 1,                                      +
            "Sort Key": ["items_count DESC"],                       +
@@ -294,8 +298,8 @@ Time: 499.928 ms
                "Total Cost": 12.12,                                +
                "Plan Rows": 412,                                   +
                "Plan Width": 36,                                   +
-               "Actual Startup Time": 0.014,                       +
-               "Actual Total Time": 0.085,                         +
+               "Actual Startup Time": 0.021,                       +
+               "Actual Total Time": 0.090,                         +
                "Actual Rows": 412,                                 +
                "Actual Loops": 1,                                  +
                "Shared Hit Blocks": 8,                             +
@@ -314,7 +318,7 @@ Time: 499.928 ms
        ]                                                           +
      },                                                            +
      "Planning": {                                                 +
-       "Shared Hit Blocks": 13,                                    +
+       "Shared Hit Blocks": 15,                                    +
        "Shared Read Blocks": 1,                                    +
        "Shared Dirtied Blocks": 0,                                 +
        "Shared Written Blocks": 0,                                 +
@@ -325,13 +329,12 @@ Time: 499.928 ms
        "Temp Read Blocks": 0,                                      +
        "Temp Written Blocks": 0                                    +
      },                                                            +
-     "Planning Time": 2.144,                                       +
+     "Planning Time": 3.197,                                       +
      "Triggers": [                                                 +
      ],                                                            +
-     "Execution Time": 0.264                                       +
+     "Execution Time": 0.237                                       +
    }                                                               +
  ]
 (1 row)
 
-Time: 78.138 ms
-
+Time: 76.092 ms

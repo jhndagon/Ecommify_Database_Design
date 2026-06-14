@@ -1,0 +1,29 @@
+Timing is on.
+ANALYZE
+Time: 436.265 ms
+ANALYZE
+Time: 1044.796 ms (00:01.045)
+ANALYZE
+Time: 290.418 ms
+ANALYZE
+Time: 125.772 ms
+ANALYZE
+Time: 75.854 ms
+ANALYZE
+Time: 693.860 ms
+ANALYZE
+Time: 242.132 ms
+ANALYZE
+Time: 611.675 ms
+ANALYZE
+Time: 609.479 ms
+ANALYZE
+Time: 3261.561 ms (00:03.262)
+ANALYZE
+Time: 764.552 ms
+ANALYZE
+Time: 115.542 ms
+ANALYZE
+Time: 961.763 ms
+ANALYZE
+Time: 87.834 ms

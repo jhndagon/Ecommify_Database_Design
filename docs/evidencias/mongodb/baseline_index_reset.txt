@@ -1,0 +1,24 @@
+{
+  collection: 'product_catalog',
+  remainingIndexes: [
+    '_id_'
+  ]
+}
+{
+  collection: 'product_reviews',
+  remainingIndexes: [
+    '_id_'
+  ]
+}
+{
+  collection: 'customer_behavior_summary',
+  remainingIndexes: [
+    '_id_'
+  ]
+}
+{
+  collection: 'search_documents',
+  remainingIndexes: [
+    '_id_'
+  ]
+}

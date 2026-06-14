@@ -1,0 +1,196 @@
+DATABASE STATS
+{
+  db: 'ecommify',
+  collections: 4,
+  views: 0,
+  objects: Long('263552'),
+  avgObjSize: 785.0974191051481,
+  dataSize: Long('206913995'),
+  storageSize: Long('128090112'),
+  totalFreeStorageSize: Long('0'),
+  numExtents: Long('0'),
+  indexes: 24,
+  indexSize: Long('88285184'),
+  indexFreeStorageSize: Long('0'),
+  fileSize: Long('0'),
+  nsSizeMB: 0,
+  ok: 1
+}
+INDEX USAGE
+[
+  {
+    collection: 'product_catalog',
+    index: '_id_',
+    accesses: Long('32951'),
+    since: ISODate('2026-06-11T02:05:18.139Z')
+  },
+  {
+    collection: 'product_catalog',
+    index: 'ux_product_catalog_product_id',
+    accesses: Long('1000'),
+    since: ISODate('2026-06-14T00:44:58.568Z')
+  },
+  {
+    collection: 'product_catalog',
+    index: 'idx_product_catalog_attributes_wildcard',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:44:58.616Z')
+  },
+  {
+    collection: 'product_catalog',
+    index: 'idx_product_catalog_category_score_price',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:44:58.580Z')
+  },
+  {
+    collection: 'product_catalog',
+    index: 'idx_product_catalog_reviewed_partial',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:44:58.604Z')
+  },
+  {
+    collection: 'product_catalog',
+    index: 'idx_product_catalog_seller_items',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:44:58.592Z')
+  }
+]
+[
+  {
+    collection: 'product_reviews',
+    index: '_id_',
+    accesses: Long('106230'),
+    since: ISODate('2026-06-11T02:05:18.140Z')
+  },
+  {
+    collection: 'product_reviews',
+    index: 'idx_product_reviews_created_score',
+    accesses: Long('1'),
+    since: ISODate('2026-06-14T00:44:59.538Z')
+  },
+  {
+    collection: 'product_reviews',
+    index: 'idx_product_reviews_customer_created',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:44:59.550Z')
+  },
+  {
+    collection: 'product_reviews',
+    index: 'idx_product_reviews_product_text_score_created',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:44:59.562Z')
+  },
+  {
+    collection: 'product_reviews',
+    index: 'idx_product_reviews_text_search',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:44:59.574Z')
+  },
+  {
+    collection: 'product_reviews',
+    index: 'ux_product_reviews_review_order_product',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:44:59.525Z')
+  }
+]
+[
+  {
+    collection: 'customer_behavior_summary',
+    index: '_id_',
+    accesses: Long('1'),
+    since: ISODate('2026-06-11T02:05:18.141Z')
+  },
+  {
+    collection: 'customer_behavior_summary',
+    index: 'idx_customer_behavior_lifetime_value',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:45:02.375Z')
+  },
+  {
+    collection: 'customer_behavior_summary',
+    index: 'idx_customer_behavior_segment_recency',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:45:02.349Z')
+  },
+  {
+    collection: 'customer_behavior_summary',
+    index: 'idx_customer_behavior_top_categories',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:45:02.362Z')
+  },
+  {
+    collection: 'customer_behavior_summary',
+    index: 'ux_customer_behavior_unique_id',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:45:02.335Z')
+  }
+]
+[
+  {
+    collection: 'search_documents',
+    index: 'idx_search_documents_demand_price',
+    accesses: Long('1'),
+    since: ISODate('2026-06-14T00:45:03.605Z')
+  },
+  {
+    collection: 'search_documents',
+    index: '_id_',
+    accesses: Long('0'),
+    since: ISODate('2026-06-11T02:05:18.141Z')
+  },
+  {
+    collection: 'search_documents',
+    index: 'idx_search_documents_category_rank',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:45:03.593Z')
+  },
+  {
+    collection: 'search_documents',
+    index: 'idx_search_documents_quality_rank_partial',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:45:03.630Z')
+  },
+  {
+    collection: 'search_documents',
+    index: 'idx_search_documents_state_price_bucket',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:45:03.618Z')
+  },
+  {
+    collection: 'search_documents',
+    index: 'idx_search_documents_text',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:45:03.580Z')
+  },
+  {
+    collection: 'search_documents',
+    index: 'ux_search_documents_entity',
+    accesses: Long('0'),
+    since: ISODate('2026-06-14T00:45:03.567Z')
+  }
+]
+SERVER OPERATION COUNTERS
+{
+  opcounters: {
+    insert: Long('694285'),
+    query: Long('508'),
+    update: Long('961647'),
+    delete: Long('29'),
+    getmore: Long('0'),
+    command: Long('4313'),
+    deprecated: {
+      query: Long('0'),
+      getmore: Long('0')
+    }
+  },
+  network: {
+    bytesIn: Long('1373555981'),
+    bytesOut: Long('78811229'),
+    numRequests: Long('6577')
+  },
+  connections: {
+    current: 8,
+    available: 492,
+    totalCreated: Long('805')
+  }
+}

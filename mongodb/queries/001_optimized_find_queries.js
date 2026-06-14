@@ -12,7 +12,7 @@ printjson(
       {
         _id: 0,
         product_id: 1,
-        category: 1,
+        "category.name": 1,
         "catalog_metrics.avg_price": 1,
         "catalog_metrics.avg_review_score": 1,
       },
@@ -76,8 +76,9 @@ printjson(
       {
         _id: 0,
         customer_unique_id: 1,
-        segments: 1,
-        rfm: 1,
+        "rfm.last_purchase_at": 1,
+        "rfm.orders_count": 1,
+        "rfm.lifetime_value": 1,
       },
     )
     .sort({ "rfm.last_purchase_at": -1 })

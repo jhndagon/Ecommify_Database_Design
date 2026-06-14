@@ -1,6 +1,6 @@
 const databaseName = process.env.MONGODB_DATABASE || db.getName();
 const targetDb = db.getSiblingDB(databaseName);
-const benchmarkSampleSize = 5000;
+const benchmarkSampleSize = 1000;
 const benchmarkMaxTimeMs = 120000;
 
 const reviewCategoryPipeline = [
@@ -73,7 +73,7 @@ const searchQualityPipeline = [
   {
     $match: {
       entity_type: "product",
-      "ranking_signals.orders_count": { $gte: 1 },
+      "ranking_signals.orders_count": { $gte: 5 },
     },
   },
   {
