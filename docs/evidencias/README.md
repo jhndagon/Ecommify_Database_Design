@@ -19,6 +19,7 @@ Esta carpeta conserva resultados reproducibles del proceso de optimizacion.
 
 ## Capturas
 
-Guardar en `capturas/` las pantallas de conexiones, tablas, colecciones, indices, planes,
-tablas comparativas y graficas que se usaran en el video. Los notebooks de PostgreSQL,
-MongoDB y metricas contienen el procedimiento utilizado para obtener estas evidencias.
+La carpeta `capturas/` contiene gráficas de tiempos, porcentajes de mejora,
+efficiency ratios, monitoreo y simulación teórica de sharding. Las capturas de
+la interfaz de Supabase, Atlas Performance Advisor y slow query log se
+completarán durante la preparación del video.

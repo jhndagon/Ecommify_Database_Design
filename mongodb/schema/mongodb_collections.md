@@ -343,6 +343,28 @@ db.search_documents.createIndex({ "ranking_signals.orders_count": -1 });
 - Reindexación programada de `search_documents` cuando cambien categorías, métricas de ranking o atributos del producto.
 - Validaciones periódicas comparando conteos por `product_id`, `review_id` y `customer_unique_id` contra PostgreSQL.
 
+## Diseño teórico de sharding y replica set
+
+- Replica set de tres nodos: un primario para escrituras y dos secundarios para
+  alta disponibilidad y lecturas analíticas controladas.
+- `product_reviews`: shard key hashed sobre `product_id` para distribuir el
+  volumen y evitar concentrar escrituras secuenciales.
+- `search_documents`: shard key compuesta por `entity_type` y `entity_id`
+  hashed, manteniendo separación lógica y distribución uniforme.
+- `customer_behavior_summary`: `customer_unique_id` hashed para consultas
+  puntuales y balanceo homogéneo.
+- La simulación de tres shards se conserva en
+  `docs/evidencias/capturas/06_sharding_simulacion.png`.
+
+### Read y Write Concern
+
+| Operación | Lectura | Escritura | Criterio |
+|---|---|---|---|
+| Pedidos y pagos | `primary`, `readConcern: majority` | `writeConcern: majority`, journal | Consistencia y durabilidad |
+| Catálogo y búsqueda | `secondaryPreferred`, `local` | `majority` | Escalar lecturas tolerando retraso corto |
+| Reseñas | `primary`, `majority` | `majority`, journal | Lectura posterior a escritura y failover |
+| Analítica derivada | `secondaryPreferred`, `available/local` | `w: 1` idempotente | Disponibilidad en datos reconstruibles |
+
 ## Scripts ejecutables
 
 - La sección 4 de `notebooks/Etapa_2_MongoDB.ipynb` genera los archivos JSONL desde los CSV locales.
