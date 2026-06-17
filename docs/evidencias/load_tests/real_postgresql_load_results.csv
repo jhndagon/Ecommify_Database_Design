@@ -1,0 +1,5 @@
+engine,workload,concurrent_users,operations_per_user,total_operations,success_count,error_count,duration_s,throughput_qps,avg_latency_ms,p50_latency_ms,p95_latency_ms,max_latency_ms,error_rate_pct,timeout_s,sample_error,p95_degradation_pct_vs_min_concurrency
+PostgreSQL,mixed_analytical_read_workload,5,10,50,50,0,6.038,8.28,568.379,559.169,624.691,1083.926,0.0,30,,0.0
+PostgreSQL,mixed_analytical_read_workload,10,10,100,100,0,5.657,17.677,552.241,551.599,592.791,620.177,0.0,30,,-5.107
+PostgreSQL,mixed_analytical_read_workload,15,10,150,150,0,5.674,26.437,540.092,537.131,588.195,783.129,0.0,30,,-5.842
+PostgreSQL,mixed_analytical_read_workload,20,10,200,150,50,5.283,28.392,520.707,520.418,578.704,590.273,25.0,30,"psql: error: connection to server at ""aws-1-us-east-1.pooler.supabase.com"" (18.213.155.45), port 5432 failed: FATAL:  (EMAXCONNSESSION) max clients reached in session mode - max clients are limited to pool_size: 15",-7.362

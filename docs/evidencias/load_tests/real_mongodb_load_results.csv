@@ -1,0 +1,5 @@
+engine,workload,concurrent_users,operations_per_user,total_operations,success_count,error_count,duration_s,throughput_qps,avg_latency_ms,p50_latency_ms,p95_latency_ms,max_latency_ms,error_rate_pct,timeout_s,sample_error,p95_degradation_pct_vs_min_concurrency
+MongoDB,product_catalog_category_rating,5,10,50,50,0,24.826,2.014,1663.051,1429.411,1814.532,11643.354,0.0,90,,0.0
+MongoDB,product_catalog_category_rating,10,10,100,100,0,17.006,5.88,1645.827,1523.349,1810.857,11833.148,0.0,90,,-0.203
+MongoDB,product_catalog_category_rating,15,10,150,150,0,28.639,5.238,1938.28,1916.494,2292.169,12161.003,0.0,90,,26.323
+MongoDB,product_catalog_category_rating,20,10,200,200,0,22.521,8.88,2188.856,2085.751,2928.824,3638.274,0.0,90,,61.409

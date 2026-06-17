@@ -8,6 +8,9 @@ Consolidar el modulo transaccional en PostgreSQL y el modulo documental/analitic
 
 ## Entregables incluidos
 
+- Evidencias de carga y escalabilidad: `docs/evidencias/load_tests/`.
+- Notebook de pruebas reales concurrentes directas a DB: `notebooks/Pruebas_Carga_Reales_Directas_DB.ipynb`.
+- Grafica consolidada de carga real: `docs/evidencias/capturas/05_pruebas_carga_reales.png`.
 - Guia de evidencias: `docs/evidencias/README.md`.
 - Scripts DDL PostgreSQL: `postgresql/schema/`.
 - Carga CSV PostgreSQL: `postgresql/seed_data/001_load_olist_csv.sql`.
@@ -217,6 +220,24 @@ mongosh "$MONGODB_URI" mongodb/queries/003_monitoring_metrics.js
 
 Ejecutar los notebooks de PostgreSQL y MongoDB en orden. Luego ejecutar
 `notebooks/Metricas_desde_evidencias.ipynb` para revisar tablas, graficas y conclusiones.
+
+### Pruebas reales de carga directa a base de datos
+
+La carpeta `docs/evidencias/load_tests/` contiene los resultados observados de
+las pruebas concurrentes directas contra PostgreSQL y MongoDB. Todo el codigo
+para repetir la prueba esta contenido en
+`notebooks/Pruebas_Carga_Reales_Directas_DB.ipynb`.
+
+Resultados esperados:
+
+- `docs/evidencias/load_tests/real_postgresql_load_results.csv`.
+- `docs/evidencias/load_tests/real_mongodb_load_results.csv`.
+
+El notebook `notebooks/Pruebas_Carga_Reales_Directas_DB.ipynb` genera, carga y
+compara los CSV de throughput, latencia p95, errores y degradacion. Para repetir
+las pruebas reales, abrirlo y ejecutarlo por secciones. Los workloads de ambos
+motores son diferentes, por lo que las cifras describen su escalabilidad dentro
+de esta infraestructura y no una comparacion absoluta de velocidad.
 
 ## Herramientas del sistema
 
